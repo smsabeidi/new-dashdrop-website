@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Astro and generated site output
+.astro/
+dist/
+public/
+src/generated/
+src/pages/
+
+# Local deployment metadata
+.vercel/
+
+# Local research, temporary files, and logs
+.firecrawl/
+tmp/
+*.log
+
+# Unused local prototype captures (kept on disk, not shipped)
+project/uploads/Screenshot*.png
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

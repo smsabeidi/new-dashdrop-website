@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DashDrop | Affordable rides, delivery and driver opportunities in Kenya</title>
+<meta name="description" content="Get an affordable ride, send a package or drive with DashDrop. See estimated fares, follow journeys live and keep moving across Kenya." />
+<link rel="stylesheet" href="styles.css" />
+<script src="image-slot.js"></script>
+
+<template id="__bundler_thumbnail">
+  <div style="width:100%;height:100%;background:#0191ff;display:flex;align-items:center;justify-content:center;">
+    <svg viewBox="0 0 40 40" width="40%" height="40%" fill="none">
+      <circle cx="20" cy="20" r="18" stroke="#ffffff" stroke-width="2.6"/>
+      <circle cx="20" cy="20" r="3.4" fill="#ffffff"/>
+      <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
+        <line x1="20" y1="20" x2="20" y2="3.5"/><line x1="20" y1="20" x2="34" y2="12"/>
+        <line x1="20" y1="20" x2="34" y2="28"/><line x1="20" y1="20" x2="20" y2="36.5"/>
+        <line x1="20" y1="20" x2="6" y2="28"/><line x1="20" y1="20" x2="6" y2="12"/>
+      </g>
+    </svg>
+  </div>
+</template>
+<link id="gfont-Poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="DashDrop home">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <line x1="20" y1="20" x2="20" y2="3.5"/><line x1="20" y1="20" x2="34" y2="12"/>
+          <line x1="20" y1="20" x2="34" y2="28"/><line x1="20" y1="20" x2="20" y2="36.5"/>
+          <line x1="20" y1="20" x2="6" y2="28"/><line x1="20" y1="20" x2="6" y2="12"/>
+        </g>
+      </svg>
+      <span class="wordmark">dashdrop</span>
+    </a>
+
+    <button class="lang" aria-label="Select language: English (Kenya)">
+      <svg class="flag" viewBox="0 0 7 5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="7" height="5" fill="#fff"/>
+        <g fill="#b22234">
+          <rect width="7" height="0.385" y="0"/><rect width="7" height="0.385" y="0.77"/>
+          <rect width="7" height="0.385" y="1.54"/><rect width="7" height="0.385" y="2.31"/>
+          <rect width="7" height="0.385" y="3.08"/><rect width="7" height="0.385" y="3.85"/>
+          <rect width="7" height="0.385" y="4.62"/>
+        </g>
+        <rect width="2.8" height="2.69" fill="#3c3b6e"/>
+      </svg>
+      <span>EN</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+
+    <nav class="nav">
+      <a href="Vehicles.html">Rides</a>
+      <a href="Careers.html">Drive</a>
+      <a href="Vehicles.html">Send</a>
+      <a href="TransitPortal.html">Business</a>
+      <a href="Safety.html">Safety</a>
+      <a href="Help.html">Help</a>
+    </nav>
+
+    <a class="btn btn-lime header-cta" href="https://play.google.com/store/apps/details?id=ke.dashdrop.rider" target="_blank" rel="noopener">Get the app</a>
+
+    <button class="hamburger" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <image-slot class="hero-bg" id="hero-bg" shape="rect" fit="cover"
+    src="https://img.li.me/content/uploads/HERO_2022-04-19-234518_eqga.png?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.6095&fp-y=0.4076&h=2000&q=80&w=2000&s=c17d98bba54db7c094363cad305330ae"
+    placeholder="DashDrop customer on a city ride"></image-slot>
+  <div class="hero-inner">
+    <h1 style="font-family: Poppins; font-weight: 300">Move for less. Earn more.</h1>
+    <div class="hero-actions">
+      <a class="btn btn-ghost btn-lg" href="https://play.google.com/store/apps/details?id=ke.dashdrop.rider" target="_blank" rel="noopener" style="width: 155px; height: 50px; font-size: 16px">Get the rider app</a>
+      <a class="btn btn-lime btn-lg" href="Careers.html" style="background-color: rgb(1, 145, 255); color: rgb(255, 255, 255); width: 249px; height: 50px; font-size: 16px">Drive with DashDrop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VEHICLES ============================ -->
+<section class="section" id="vehicles">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" style="color: rgb(1, 145, 255)">One app. Three everyday jobs.</p>
+      <h2 style="font-weight: 400">Ride, drive or send</h2>
+    </div>
+    <div class="veh-grid" data-reveal>
+      <a class="veh-card" href="#vehicles" style="background-color: rgb(238, 238, 238)">
+        <image-slot class="veh-media" id="veh-scooter" shape="rect" fit="contain"
+          placeholder="Boda render"></image-slot>
+        <h3 style="font-weight: 300">Get a ride</h3>
+      </a>
+      <a class="veh-card" href="#vehicles">
+        <image-slot class="veh-media" id="veh-bike" shape="rect" fit="contain"
+          placeholder="Economy render"></image-slot>
+        <h3 style="font-weight: 300">Drive and earn</h3>
+      </a>
+      <a class="veh-card" href="#vehicles">
+        <image-slot class="veh-media" id="veh-seated" shape="rect" fit="contain"
+          placeholder="Courier render"></image-slot>
+        <h3 style="font-weight: 300">Send a package</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW TO DASHDROP ============================ -->
+<section class="section dark" id="how">
+  <div class="wrap">
+    <div class="section-head left" data-reveal>
+      <h2 style="font-weight: 400">Your trip, clear from the start</h2>
+    </div>
+    <div class="carousel" data-carousel data-reveal>
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <div class="howto-card" style="width: 410px">
+            <image-slot class="howto-media" id="howto-1" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/HTR_1.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5894&fp-y=0.231&h=760&q=80&w=976&s=8d86aa23ba1782e119062b0f4ade72eb"
+              placeholder="Phone — app sign up"></image-slot>
+            <h3 style="color: rgb(1, 145, 255)">Tell us where</h3>
+            <p>Set your pickup and destination. Add a landmark, gate, stage or entrance note when it helps.</p>
+          </div>
+          <div class="howto-card" style="width: 410px">
+            <image-slot class="howto-media" id="howto-2" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/HTR_2.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=8fd1bf4a691e5c4e97c1bdd60d63ec14"
+              placeholder="Phone — scanning QR code"></image-slot>
+            <h3 style="color: rgb(1, 145, 255)">See your options</h3>
+            <p>Compare available vehicle options and review the estimated fare before you book.</p>
+          </div>
+          <div class="howto-card" style="width: 410px">
+            <image-slot class="howto-media" id="howto-3" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/HTR_3.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.76&fp-y=0.189&h=760&q=80&w=976&s=2a9a487131ad20c764a13e020b40a3af"
+              placeholder="Customers in a car lane"></image-slot>
+            <h3 style="color: rgb(1, 145, 255)">Meet the right driver</h3>
+            <p>Check the driver and vehicle details shown in the app before the journey starts.</p>
+          </div>
+          <div class="howto-card">
+            <image-slot class="howto-media" id="howto-4" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/HTR_4.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=06ad9ba0f749e894b7f9b67b9dd6ae4f"
+              placeholder="Tracking a DashDrop ride or delivery"></image-slot>
+            <h3>Follow every move</h3>
+            <p>Track the journey live, chat in the app and keep the trip or delivery record.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-arrows">
+        <button class="car-arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="car-arrow next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="dots" role="tablist" aria-label="Your trip, clear from the start slides"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CITIES ============================ -->
+<section class="section" id="cities">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" style="color: rgb(1, 145, 255)">Locations</p>
+      <h2 style="font-weight: 400">Find DashDrop around you</h2>
+    </div>
+    <div class="carousel" data-carousel data-reveal>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="cities-track"></div>
+      </div>
+      <div class="carousel-arrows">
+        <button class="car-arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="car-arrow next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="dots" role="tablist" aria-label="City slides"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CORE PRINCIPLES ============================ -->
+<section class="section" id="principles">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" style="color: rgb(1, 145, 255)">Drive with DashDrop</p>
+      <h2 style="font-weight: 400">Your time. Your vehicle. More opportunity.</h2>
+    </div>
+    <div class="carousel" data-carousel data-reveal>
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <div class="principlcard">
+            <image-slot class="principle-media" id="principle-1" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/SAFETY.png?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.4786&fp-y=0.3006&h=760&q=80&w=976&s=5617f156c82c77fe2217746ddd730f7a"
+              placeholder="Customer fastening a helmet"></image-slot>
+            <h3 style="font-weight: 400">See requests nearby</h3>
+          </div>
+          <div class="principlcard">
+            <image-slot class="principle-media" id="principle-2" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/SUSTAINABILITY_2022-04-21-201141_havc.png?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=1d489b3e496f33773315a7a703f48684"
+              placeholder="Customer on a quiet street"></image-slot>
+            <h3 style="font-weight: 400">Choose when to go online</h3>
+          </div>
+          <div class="principlcard">
+            <image-slot class="principle-media" id="principle-3" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/COMMUNITY.png?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.6178&fp-y=0.3302&h=760&q=80&w=976&s=106ce854c1065250be14cc3c082a90df"
+              placeholder="Friends riding together"></image-slot>
+            <h3 style="font-weight: 400">Track every completed trip</h3>
+          </div>
+          <div class="principlcard">
+            <image-slot class="principle-media" id="principle-4" shape="rect" fit="cover"
+              src="https://img.li.me/content/uploads/INNOVATION_2022-04-21-201429_iqks.png?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.4519&fp-y=0.1323&h=760&q=80&w=976&s=f8926b5e7efb3d27b613851039cb5cfa"
+              placeholder="DashDrop team planning service improvements"></image-slot>
+            <h3>Keep more of every fare</h3>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-arrows">
+        <button class="car-arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="car-arrow next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="dots" role="tablist" aria-label="Driver benefit slides"></div>
+    </div>
+    <div class="news-more">
+      <a class="btn btn-lime btn-lg" href="Careers.html">Apply to drive</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LATEST NEWS ============================ -->
+<section class="section dark" id="news" style="background-color: rgb(30, 30, 30)">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" style="color: rgb(1, 145, 255)">Why people choose DashDrop</p>
+      <h2 style="font-weight: 400">Made for the trip you are taking</h2>
+    </div>
+    <div class="news-grid" data-reveal>
+      <!-- designed green stadium card -->
+      <a class="news-card" href="#news">
+        <div class="news-media news-graphic" style="background-color: rgb(1, 145, 255)">
+          <svg class="swoosh" viewBox="0 0 400 312" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-20 40 C 60 10, 120 70, 90 130 C 70 170, 10 160, -20 120 Z" fill="#06250a" opacity="0.10"/>
+            <path d="M320 250 C 380 230, 430 280, 410 330 L 300 330 Z" fill="#06250a" opacity="0.10"/>
+            <circle cx="360" cy="60" r="46" stroke="#06250a" stroke-width="3" opacity="0.12" fill="none"/>
+          </svg>
+          <div class="shield">
+            <svg viewBox="0 0 64 78" fill="none" aria-hidden="true">
+              <path d="M32 2 L60 12 V40 C60 58 48 70 32 76 C16 70 4 58 4 40 V12 Z" fill="none" stroke="#06250a" stroke-width="3" style="stroke: rgb(255, 255, 255)"/>
+              <text x="32" y="18" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9" font-weight="800" fill="#06250a" style="fill: rgb(255, 255, 255)">2026</text>
+              <circle cx="32" cy="44" r="15" stroke="#06250a" stroke-width="2.4" style="stroke: rgb(255, 255, 255)"/>
+              <circle cx="32" cy="44" r="3" fill="#06250a"/>
+              <g stroke="#06250a" stroke-width="2.4" stroke-linecap="round">
+                <line x1="32" y1="44" x2="32" y2="30"/><line x1="32" y1="44" x2="44" y2="38"/>
+                <line x1="32" y1="44" x2="44" y2="50"/><line x1="32" y1="44" x2="32" y2="58"/>
+                <line x1="32" y1="44" x2="20" y2="50"/><line x1="32" y1="44" x2="20" y2="38"/>
+              </g>
+            </svg>
+          </div>
+          <div class="stadium-text">
+            <em style="color: rgb(255, 255, 255)">MOVE WITH</em>
+            <em><span class="y" style="color: rgb(255, 255, 255)">MORE</span> CLARITY</em>
+          </div>
+        </div>
+        <div class="news-cats" style="color: rgb(1, 145, 255)"><span>Communities</span><span>Spotlight</span></div>
+        <h3>See your estimated fare before you book</h3>
+        <div class="date">Ride guide</div>
+      </a>
+
+      <a class="news-card" href="#news">
+        <div class="news-media">
+          <image-slot class="news-img-zoom" id="news-2" shape="rect" fit="cover"
+            placeholder="Customer on a community vehicle"></image-slot>
+        </div>
+        <div class="news-cats"><span style="color: rgb(1, 145, 255)">Communities</span><span style="color: rgb(1, 145, 255)">Industry News</span></div>
+        <h3>Track packages from pickup to drop-off</h3>
+        <div class="date">Package guide</div>
+      </a>
+
+      <a class="news-card" href="#news">
+        <div class="news-media">
+          <image-slot class="news-img-zoom" id="news-3" shape="rect" fit="cover"
+            placeholder="Customer on a green car"></image-slot>
+        </div>
+        <div class="news-cats"><span style="color: rgb(1, 145, 255)">Spotlight</span><span style="color: rgb(1, 145, 255)">Press</span></div>
+        <h3>More of each fare stays with the driver</h3>
+        <div class="date">Fairness guide</div>
+      </a>
+    </div>
+    <div class="news-more">
+      <a class="btn btn-lime btn-lg" href="https://play.google.com/store/apps/details?id=ke.dashdrop.rider" target="_blank" rel="noopener" style="background-color: rgb(1, 145, 255); color: rgb(255, 255, 255)">Get DashDrop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer" id="download" style="height: 650px">
+  <div class="wrap">
+    <div class="footer-top" style="padding: 0px 0px 160px">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#top" aria-label="DashDrop home">
+          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.6" style="stroke: rgb(255, 255, 255)"/>
+            <circle cx="20" cy="20" r="3.4" fill="currentColor" style="fill: rgb(1, 145, 255)"/>
+            <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="20" y1="20" x2="20" y2="3.5" style="stroke: rgb(1, 145, 255)"/><line x1="20" y1="20" x2="34" y2="12" style="stroke: rgb(1, 145, 255)"/>
+              <line x1="20" y1="20" x2="34" y2="28" style="stroke: rgb(1, 145, 255)"/><line x1="20" y1="20" x2="20" y2="36.5" style="stroke: rgb(1, 145, 255)"/>
+              <line x1="20" y1="20" x2="6" y2="28" style="stroke: rgb(1, 145, 255)"/><line x1="20" y1="20" x2="6" y2="12" style="stroke: rgb(1, 145, 255)"/>
+            </g>
+          </svg>
+          <span class="wordmark" style="color: rgb(255, 255, 255)">dashdrop</span>
+        </a>
+        <p class="footer-tagline">Ride. Send. Earn. One app built for Kenya.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="font-weight: 400">Company</h4>
+        <ul>
+          <li><a href="Careers.html" style="font-size: 14px">Drive with DashDrop</a></li>
+          <li style="font-size: 6px"><a href="Blog.html" style="font-size: 6px">Why people choose DashDrop</a></li>
+          <li><a href="Press.html" style="font-size: 14px">Press</a></li>
+          <li><a href="Partners.html" style="font-size: 14px">Partners</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="font-weight: 400">About</h4>
+        <ul>
+          <li><a href="Community.html" style="font-size: 14px">Community</a></li>
+          <li><a href="#vehicles" style="font-size: 14px">Economy</a></li>
+          <li><a href="#vehicles" style="font-size: 14px">Boda</a></li>
+          <li><a href="Sustainability.html" style="font-size: 14px">Sustainability</a></li>
+          <li><a href="Innovation.html" style="font-size: 14px">Innovation</a></li>
+          <li><a href="Safety.html" style="font-size: 14px">Safety</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="font-weight: 400">Programs</h4>
+        <ul>
+          <li><a href="Partners.html#advertising" style="font-size: 14px">Partners</a></li>
+          <li><a href="#download" style="font-size: 14px">Rides</a></li>
+          <li style="font-size: 6px"><a href="#download" style="font-size: 6px">Packages</a></li>
+          <li><a href="#download" style="font-size: 14px">Drivers</a></li>
+          <li><a href="#download" style="font-size: 14px">Safety</a></li>
+          <li><a href="Locations.html" style="font-size: 14px">Availability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-meta">
+        <a class="footer-biglink" href="Locations.html">Availability</a>
+        <a class="footer-biglink" href="Help.html">Get help</a>
+        <a class="footer-biglink" href="#top">Sitemap</a>
+        <div class="socials">
+          <a href="#download" aria-label="Twitter" style="font-size: 6px; width: 46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 4.9c-.8.4-1.7.6-2.6.8a4.5 4.5 0 0 0 2-2.5c-.9.5-1.8.9-2.9 1.1A4.5 4.5 0 0 0 16.3 3c-2.4 0-4.3 1.9-4.3 4.3 0 .3 0 .7.1 1C8.3 9.1 5.1 7.4 3 4.7c-.4.6-.6 1.4-.6 2.2 0 1.5.8 2.8 1.9 3.6-.7 0-1.4-.2-2-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.4.1-.7.2-1.1.2-.3 0-.5 0-.8-.1.6 1.7 2.1 2.9 4 3a9 9 0 0 1-5.3 1.8l-1-.1A12.7 12.7 0 0 0 7.6 22c8.3 0 12.8-6.9 12.8-12.8v-.6c.9-.6 1.6-1.4 2.2-2.3z"/></svg></a>
+          <a href="#download" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="#download" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 3H3.6C3.3 3 3 3.3 3 3.6v16.8c0 .3.3.6.6.6h16.8c.3 0 .6-.3.6-.6V3.6c0-.3-.3-.6-.6-.6zM8.3 18.3H5.6V9.7h2.7v8.6zM6.9 8.5a1.5 1.5 0 1 1 0-3.1 1.5 1.5 0 0 1 0 3.1zm11.4 9.8h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3H9.9V9.7h2.6v1.2h.04c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1v4.7z"/></svg></a>
+          <a href="#download" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg></a>
+          <a href="#download" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy" style="font-size: 12px">2026 DashDrop</span>
+      <div class="footer-legal">
+        <a href="#download" style="font-size: 12px">Ride terms</a>
+        <a href="#download" style="font-size: 12px">Privacy</a>
+        <a href="#download" style="font-size: 12px">Data request</a>
+        <a href="#download" style="font-size: 12px">Accessibility</a>
+        <a href="#download" style="font-size: 12px">Complaints</a>
+        <a href="#download" style="font-size: 12px">Driver terms</a>
+        <a href="#download" style="font-size: 12px">Company information</a>
+        <a href="#download" style="font-size: 12px">Claim corrections</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ MOBILE DRAWER ============================ -->
+<div class="drawer-backdrop"></div>
+<aside class="drawer" aria-label="Mobile menu">
+  <div class="drawer-head">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <line x1="20" y1="20" x2="20" y2="3.5"/><line x1="20" y1="20" x2="34" y2="12"/>
+          <line x1="20" y1="20" x2="34" y2="28"/><line x1="20" y1="20" x2="20" y2="36.5"/>
+          <line x1="20" y1="20" x2="6" y2="28"/><line x1="20" y1="20" x2="6" y2="12"/>
+        </g>
+      </svg>
+      <span class="wordmark">dashdrop</span>
+    </a>
+    <button class="drawer-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="Vehicles.html">Rides</a>
+    <a href="Careers.html">Drive</a>
+    <a href="Vehicles.html">Send</a>
+    <a href="TransitPortal.html">Business</a>
+    <a href="Safety.html">Safety</a>
+    <a href="Help.html">Help</a>
+  </nav>
+  <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=ke.dashdrop.rider" target="_blank" rel="noopener">Get the app</a>
+</aside>
+
+<script>
+/* ---- Populate communities carousel ---- */
+(function () {
+  const communities = [
+    { name: 'Rides near you', img: 'https://img.li.me/content/uploads/New-York-Rider-Recap.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=78e88a97f31333a1dda96a06ef0881e7' },
+    { name: 'Boda for the busy stretch', img: 'https://img.li.me/content/uploads/San-Francisco-Rider-Replay.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=808fe71483eeb694afdd48cfe0749b4b' },
+    { name: 'Economy for everyday trips', img: 'https://img.li.me/content/uploads/Washington-DC-Rider-Recap.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=b7bbe503b80e5a67bbf9fd1bdb35c173' },
+    { name: 'Comfort when you want more', img: 'https://img.li.me/content/uploads/Norfolk_lime.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=f10616f42c81c5bacca2e250f31d0b1f' },
+    { name: 'Premium for a higher-tier ride', img: 'https://img.li.me/content/uploads/US_Boulder_lime.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=905572157cfea58ef80b75f6e633e140' },
+    { name: 'Courier for local packages', img: 'https://img.li.me/content/uploads/San_Jose_lime_m.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=61d5a475357462eb148722b9ded2f1d4' },
+    { name: 'Live journey tracking', img: 'https://img.li.me/content/uploads/lime_Charleston_m.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=f27d022e94d6bb5ac12636565dfcf0d1' },
+    { name: 'In-app chat', img: 'https://img.li.me/content/uploads/Portland_lime_m.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=f3533ff14d3d59457cf2f354809299a4' },
+    { name: 'Driver opportunities', img: 'https://img.li.me/content/uploads/Boise_lime-m.jpeg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=760&q=80&w=976&s=d11f4854fe1e3ed8d62328d45928a8fb' }
+  ]; const track = document.getElementById('cities-track');
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
+  track.innerHTML = communities.map((c, i) => `
+    <a class="city-card" href="Locations.html">
+      <image-slot class="city-media" id="city-${i + 1}" shape="rect" fit="cover"
+        src="${c.img}" placeholder="${c.name} skyline"></image-slot>
+      <div class="city-label">${c.name} ${arrow}</div>
+    </a>`).join('');
+})();
+</script>
+<script src="script.js"></script>
+
+<!-- ============================ TWEAKS ============================ -->
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks-app.jsx"></script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#how [aria-label="Your trip, clear from the start slides"] >[aria-label="Go to slide 1"] { background-color: rgb(1, 145, 255) !important }
+#principles [aria-label="Principle slides"] >[aria-label="Go to slide 1"] { background-color: rgb(1, 145, 255) !important }
+#cities-track >a:nth-child(1) >.city-label { font-weight: 400 !important }
+#cities-track >a:nth-child(2) >.city-label { font-weight: 400 !important }
+#cities-track >a:nth-child(3) >.city-label { font-weight: 400 !important }
+</style>

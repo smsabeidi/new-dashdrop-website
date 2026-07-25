@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'TransitPortal.html'), 'utf8');
+assert.ok(html.includes('<title>DashDrop for Business</title>'));
+assert.ok(html.includes('<h1>DashDrop for Business</h1>'));
+assert.ok(html.includes('Start with one job to be done'));
+assert.ok(html.includes('Talk to DashDrop'));
+assert.ok(!html.includes('Transit Portal'));
+assert.ok(!html.includes('GBFS'));
+console.log('Business page Kenya content checks passed.');

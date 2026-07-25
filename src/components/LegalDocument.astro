@@ -1,0 +1,57 @@
+---
+import { legalNavigation } from '../content/legal-pages.mjs';
+
+const { page } = Astro.props;
+---
+
+<main class="legal-main">
+  <section class="legal-intro">
+    <div class="legal-wrap">
+      <p class="legal-eyebrow">{page.eyebrow}</p>
+      <h1>{page.heading}</h1>
+
+      <nav class="legal-tabs" aria-label="DashDrop legal pages">
+        {legalNavigation.map(([label, href, key]) => (
+          <a href={href} aria-current={key === page.key ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+
+      <p class="legal-effective">{page.effective}</p>
+      <p class="legal-lead">{page.lead}</p>
+
+      {page.notice && (
+        <div class="legal-notice">
+          <strong>{page.notice.title}</strong>
+          <p>{page.notice.text}</p>
+        </div>
+      )}
+
+      {page.source && (
+        <a class="legal-source" href={page.source.href} target="_blank" rel="noopener">
+          {page.source.label}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="legal-content">
+    <div class="legal-wrap legal-grid">
+      <aside class="legal-toc">
+        <p>On this page</p>
+        <nav aria-label={`Sections in ${page.heading}`}>
+          {page.sections.map((section) => <a href={`#${section.id}`}>{section.title.replace(/^\d+\.\s*/, '')}</a>)}
+        </nav>
+      </aside>
+
+      <article class="legal-article">
+        {page.sections.map((section) => (
+          <section id={section.id}>
+            <h2>{section.title}</h2>
+            <Fragment set:html={section.html} />
+          </section>
+        ))}
+      </article>
+    </div>
+  </section>
+</main>

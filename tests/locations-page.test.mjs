@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { project } from './helpers/project-root.mjs';
+const html = fs.readFileSync(path.join(project, 'Locations.html'), 'utf8');
+const dataJs = fs.readFileSync(path.join(project, 'locations-data.js'), 'utf8');
+const sandbox = { window: {} };
+vm.runInNewContext(dataJs, sandbox);
+assert.ok(html.includes('<title>DashDrop availability in Kenya | Rides, Boda and courier</title>'));
+assert.ok(html.includes('Find DashDrop near you.'));
+assert.ok(html.includes('Check your area in the app'));
+assert.equal(JSON.stringify(sandbox.window.DASHDROP_LOCATIONS), JSON.stringify([{ country: 'Kenya', cities: ['Rides near you', 'Boda near you', 'Courier near you', 'Driver opportunities'] }]));
+assert.ok(!html.includes('nearly 30 countries'));
+console.log('Locations page Kenya content checks passed.');

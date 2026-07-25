@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'About.html'), 'utf8');
+assert.ok(html.includes('<title>Move Kenya forward. | Built for riders, senders and drivers in Kenya</title>'));
+assert.ok(html.includes('<h1>Move Kenya forward.</h1>'));
+assert.ok(html.includes('riders, senders, drivers and couriers'));
+assert.ok(html.includes('One app. Three ways to move.'));
+assert.ok(html.includes('more of each fare stays with the person doing the work'));
+assert.ok(!html.includes('#BreakUpWithCars'));
+assert.ok(!html.includes('Who We Are'));
+console.log('About page Kenya content checks passed.');

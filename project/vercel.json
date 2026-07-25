@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/locations", "destination": "/Locations.html" },
+    { "source": "/why", "destination": "/why/index.html" },
+    { "source": "/why/safety", "destination": "/Safety.html" },
+    { "source": "/why/sustainability", "destination": "/Sustainability.html" },
+    { "source": "/why/community", "destination": "/Community.html" },
+    { "source": "/why/innovation", "destination": "/Innovation.html" }
+  ]
+}

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'Blog.html'), 'utf8');
+assert.ok(html.includes('<title>DashDrop — Guides</title>'));
+for (const copy of ['Start every trip one step ahead', 'How to read your estimated fare', 'Get help with the right trip details']) assert.ok(html.includes(copy));
+assert.ok(!html.includes('North America'));
+assert.ok(!/class="date">(?:January|February|March|April|May|June) \d/.test(html));
+console.log('Guides page Kenya content checks passed.');

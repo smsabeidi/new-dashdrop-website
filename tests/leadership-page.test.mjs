@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'Leadership.html'), 'utf8');
+assert.ok(html.includes('<title>DashDrop — Decision Principles</title>'));
+assert.ok(html.includes('<h1>Clear rules. Accountable decisions.</h1>'));
+for (const copy of ['Know your fare', 'Know the request', 'Know where the package is', 'Say what is true', 'Make the journey usable']) assert.ok(html.includes(copy));
+for (const name of ['Wayne Ting', 'Joe Kraus', 'Ann Gugino']) assert.ok(!html.includes(name));
+console.log('Decision principles page Kenya content checks passed.');

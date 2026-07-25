@@ -1,0 +1,206 @@
+---
+import BrandMark from './BrandMark.astro';
+
+const {
+  id,
+  brandHref = 'index.html'
+} = Astro.props;
+
+const riderAppHref = 'https://play.google.com/store/apps/details?id=ke.dashdrop.rider';
+
+const footerGroups = [
+  {
+    title: 'Services',
+    links: [
+      ['Rides', 'Vehicles.html'],
+      ['Boda', 'Vehicles.html'],
+      ['Economy', 'Vehicles.html'],
+      ['Comfort', 'Vehicles.html'],
+      ['Premium', 'Vehicles.html'],
+      ['Courier', 'Vehicles.html'],
+      ['DashDrop for Business', 'TransitPortal.html']
+    ]
+  },
+  {
+    title: 'Earn',
+    links: [
+      ['Drive with DashDrop', 'Careers.html'],
+      ['Driver earnings', 'Careers.html#benefits'],
+      ['Boda opportunities', 'Careers.html#belonging'],
+      ['Courier opportunities', 'Careers.html#belonging'],
+      ['Requirements', 'Careers.html#apply'],
+      ['Driver safety', 'Safety.html']
+    ]
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About DashDrop', 'About.html'],
+      ['Why DashDrop', 'WhyDashDrop.html'],
+      ['Decision principles', 'Leadership.html'],
+      ['Community', 'Community.html'],
+      ['Sustainability', 'Sustainability.html'],
+      ['Innovation', 'Innovation.html'],
+      ['Careers', 'Careers.html'],
+      ['Rider guides', 'Blog.html'],
+      ['Company facts', 'Press.html'],
+      ['Company information', 'CompanyInformation.html']
+    ]
+  },
+  {
+    title: 'Support',
+    links: [
+      ['Rider help', 'Help.html#ride-help'],
+      ['Delivery help', 'Help.html#payment-help'],
+      ['Safety help', 'Help.html#safety-help'],
+      ['Quick answers', 'Help.html#articles'],
+      ['Contact support', 'Help.html#contact'],
+      ['Complaints', 'Complaints.html'],
+      ['Claim corrections', 'ClaimCorrections.html']
+    ]
+  },
+  {
+    title: 'Safety',
+    links: [
+      ['Rider safety', 'Safety.html'],
+      ['Driver safety', 'Safety.html'],
+      ['Boda safety', 'Safety.html'],
+      ['Delivery safety', 'Safety.html'],
+      ['Community standards', 'Community.html'],
+      ['Privacy', 'Privacy.html']
+    ]
+  },
+  {
+    title: 'Locations',
+    links: [
+      ['Availability', 'Locations.html'],
+      ['Check your area', 'Locations.html#find-a-ride'],
+      ['Services near you', 'Locations.html#locations-directory-title'],
+      ['Why availability changes', 'Locations.html#bring-dashdrop']
+    ]
+  },
+  {
+    title: 'Business',
+    links: [
+      ['DashDrop for Business', 'TransitPortal.html'],
+      ['Employee rides', 'TransitPortal.html#integration-types'],
+      ['Customer deliveries', 'TransitPortal.html#integration-types'],
+      ['Operations transport', 'TransitPortal.html#mobility-service-provider'],
+      ['Partner programs', 'Partners.html#partner-programs'],
+      ['Talk to DashDrop', 'TransitPortal.html#contact']
+    ]
+  }
+];
+
+const legalLinks = [
+  ['Ride terms', 'RideTerms.html'],
+  ['Package terms', 'PackageTerms.html'],
+  ['Privacy', 'Privacy.html'],
+  ['Accessibility', 'Accessibility.html'],
+  ['Complaints', 'Complaints.html'],
+  ['Driver terms', 'DriverTerms.html'],
+  ['Company information', 'CompanyInformation.html'],
+  ['Claim corrections', 'ClaimCorrections.html']
+];
+---
+
+<footer class="footer" id={id}>
+  <div class="wrap">
+    <nav class="footer-directory" aria-label="DashDrop directory">
+      {footerGroups.map(({ title, links }) => (
+        <details class="footer-group footer-col" open data-footer-group>
+          <summary>
+            <span>{title}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </details>
+      ))}
+    </nav>
+
+    <div class="footer-rule"></div>
+
+    <div class="footer-utility">
+      <div class="footer-identity">
+        <div class="footer-language" aria-label="Language: English, Kenya">
+          <svg class="footer-flag" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="30" height="6" fill="#111" />
+            <rect y="6" width="30" height="1" fill="#fff" />
+            <rect y="7" width="30" height="6" fill="#bb1f2d" />
+            <rect y="13" width="30" height="1" fill="#fff" />
+            <rect y="14" width="30" height="6" fill="#0b7a3e" />
+            <path d="M10 2l10 16M20 2L10 18" stroke="#fff" stroke-width="1" />
+            <ellipse cx="15" cy="10" rx="3.2" ry="7" fill="#111" stroke="#fff" stroke-width=".7" />
+            <path d="M15 3v14M12.3 8.2h5.4M12.3 11.8h5.4" stroke="#bb1f2d" stroke-width=".9" />
+          </svg>
+          <span>EN</span>
+        </div>
+
+        <div class="footer-brand-social">
+          <a class="brand footer-logo" href={brandHref} aria-label="DashDrop home">
+            <BrandMark />
+            <span class="wordmark">dashdrop</span>
+          </a>
+
+          <div class="socials" aria-label="DashDrop social links">
+            <a href="index.html#download" aria-label="DashDrop on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z" /></svg>
+            </a>
+            <a href="index.html#download" aria-label="DashDrop on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.4 2H22l-7.9 9 9.3 11H16l-5.8-7.6L3.6 22H0l8.5-9.7L-.4 2h7.6l5.2 6.9L18.4 2zm-1.3 18h2L6.1 3.9H4L17.1 20z" /></svg>
+            </a>
+            <a href="index.html#download" aria-label="DashDrop on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+            </a>
+            <a href="index.html#download" aria-label="DashDrop on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 3H3.6C3.3 3 3 3.3 3 3.6v16.8c0 .3.3.6.6.6h16.8c.3 0 .6-.3.6-.6V3.6c0-.3-.3-.6-.6-.6zM8.3 18.3H5.6V9.7h2.7v8.6zM6.9 8.5a1.5 1.5 0 1 1 0-3.1 1.5 1.5 0 0 1 0 3.1zm11.4 9.8h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3H9.9V9.7h2.6v1.2h.04c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1v4.7z" /></svg>
+            </a>
+            <a href="index.html#download" aria-label="DashDrop on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7c-.2-.8-.9-1.5-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.8 1 12 1 12s0 3.2.4 4.7c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c.8-.2 1.5-.9 1.7-1.7.4-1.5.4-4.7.4-4.7zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="footer-tagline">Ride. Send. Earn. One app built for Kenya.</p>
+      </div>
+
+      <div class="footer-utility-main">
+        <div class="footer-actions">
+          <a class="footer-action" href={riderAppHref} target="_blank" rel="noopener">Get DashDrop</a>
+          <a class="footer-action" href="Careers.html">Drive with us</a>
+        </div>
+
+        <nav class="footer-legal" aria-label="Legal">
+          {legalLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+        </nav>
+
+        <span class="footer-copy">© 2026 DashDrop</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const footerBreakpoint = window.matchMedia('(max-width: 640px)');
+
+  const syncFooterGroups = () => {
+    document.querySelectorAll('[data-footer-group]').forEach((group) => {
+      if (!(group instanceof HTMLDetailsElement)) return;
+
+      if (footerBreakpoint.matches) {
+        if (!group.dataset.mobileFooter) {
+          group.open = false;
+          group.dataset.mobileFooter = 'true';
+        }
+      } else {
+        group.open = true;
+        delete group.dataset.mobileFooter;
+      }
+    });
+  };
+
+  syncFooterGroups();
+  footerBreakpoint.addEventListener('change', syncFooterGroups);
+</script>

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'Careers.html'), 'utf8');
+assert.ok(html.includes('<title>Drive with DashDrop | Driver and courier opportunities in Kenya</title>'));
+assert.ok(html.includes('<h1>Earn on your terms.</h1>'));
+assert.ok(html.includes('Why drive with DashDrop'));
+assert.ok(html.includes('What you will need'));
+assert.ok(html.includes('identity, licence, vehicle and insurance'));
+assert.ok(html.includes('mailto:support@dashdrop.ke'));
+assert.ok(!html.includes('Operations Manager'));
+assert.ok(!html.includes('Frontend Engineer'));
+assert.ok(!html.includes('Best Places to Work'));
+console.log('Careers page Kenya content checks passed.');

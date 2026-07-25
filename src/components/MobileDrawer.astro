@@ -1,0 +1,43 @@
+---
+import BrandMark from './BrandMark.astro';
+
+const { variant = 'inner' } = Astro.props;
+const isHome = variant === 'home';
+const brandHref = isHome ? '#top' : 'index.html';
+const navItems = isHome
+  ? [
+      ['Rides', '#vehicles'],
+      ['Drive', 'Careers.html'],
+      ['Send', 'Vehicles.html'],
+      ['Business', 'TransitPortal.html'],
+      ['Safety', 'Safety.html'],
+      ['Help', 'Help.html']
+    ]
+  : [
+      ['Rides', 'Vehicles.html'],
+      ['Drive', 'Careers.html'],
+      ['Send', 'Vehicles.html'],
+      ['Business', 'TransitPortal.html'],
+      ['Safety', 'Safety.html'],
+      ['Help', 'Help.html']
+    ];
+
+const riderAppHref = 'https://play.google.com/store/apps/details?id=ke.dashdrop.rider';
+---
+
+<div class="drawer-backdrop"></div>
+<aside class="drawer" aria-label="Mobile menu">
+  <div class="drawer-head">
+    <a class="brand" href={brandHref}>
+      <BrandMark />
+      <span class="wordmark">dashdrop</span>
+    </a>
+    <button class="drawer-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+  </div>
+  <nav>
+    {navItems.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+  <a class="btn btn-lime" href={riderAppHref} target="_blank" rel="noopener">Get the app</a>
+</aside>

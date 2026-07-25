@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { project } from './helpers/project-root.mjs';
+const html = readFileSync(join(project, 'Press.html'), 'utf8');
+assert.ok(html.includes('<title>DashDrop — Company Facts and Press</title>'));
+assert.ok(html.includes('DashDrop facts, straight.'));
+assert.ok(html.includes('Boda, car and courier options'));
+assert.ok(html.includes('Company and media enquiries: support@dashdrop.ke'));
+assert.ok(!html.includes('dashdrop.example'));
+for (const market of ['Austria', 'Belgium', 'Canada', 'United Kingdom']) assert.ok(!html.includes(market));
+console.log('Press page Kenya content checks passed.');

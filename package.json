@@ -1,0 +1,26 @@
+{
+  "name": "dashdrop-public-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:site": "node scripts/migrate-static-site.mjs",
+    "predev": "npm run prepare:site",
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "prebuild": "npm run prepare:site",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "postbuild": "node scripts/finalize-static-output.mjs",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "pretest": "npm run prepare:site",
+    "test": "node tests/run-all.mjs",
+    "pretest:legacy": "npm run prepare:site",
+    "test:legacy": "node tests/run-all.mjs --project project",
+    "pretest:dist": "npm run build",
+    "test:dist": "node tests/run-all.mjs --project dist",
+    "migrate:static": "npm run prepare:site"
+  },
+  "dependencies": {
+    "astro": "^5.10.0"
+  },
+  "devDependencies": {}
+}
