@@ -2,7 +2,9 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://project-nine-rho-57.vercel.app',
+  // Production domain (matches the legal PDFs + app links already referenced in
+  // the footer). Drives absolute canonical, Open Graph, and sitemap URLs.
+  site: 'https://www.dashdrop.ke',
   build: {
     format: 'file'
   }

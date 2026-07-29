@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" role="img" aria-label="Magnifying glass with a question mark">
+  <g fill="none" stroke="#0191FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="88" cy="64" r="28"/>
+    <path d="M108,84 L138,114"/>
+    <path d="M80,56 c0,-9 16,-11 16,-1 c0,7 -8,6 -8,14" stroke-width="6"/>
+    <path d="M88,80 v1" stroke-width="8"/>
+  </g>
+</svg>

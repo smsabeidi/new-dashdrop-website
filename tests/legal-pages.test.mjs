@@ -8,6 +8,8 @@ const expected = [
   ['RideTerms', 'Ride Terms'],
   ['PackageTerms', 'Package Delivery Terms'],
   ['Privacy', 'Privacy Notice'],
+  ['DeleteAccount', 'Delete your DashDrop account'],
+  ['CommunityGuidelines', 'Community Guidelines'],
   ['Accessibility', 'Accessibility Statement'],
   ['Complaints', 'Complaints and Appeals'],
   ['DriverTerms', 'Driver and Courier Terms'],
@@ -15,8 +17,8 @@ const expected = [
   ['ClaimCorrections', 'Marketing Claim Corrections'],
 ];
 
-assert.equal(legalPages.length, 8);
-assert.equal(legalNavigation.length, 8);
+assert.equal(legalPages.length, 10);
+assert.equal(legalNavigation.length, 10);
 
 for (const [slug, heading] of expected) {
   const page = legalPages.find((candidate) => candidate.slug === slug);
@@ -32,6 +34,11 @@ assert.ok(bySlug.RideTerms.effective.includes('not yet published'));
 assert.ok(bySlug.RideTerms.notice.text.includes('not a passenger-transport agreement'));
 assert.ok(bySlug.PackageTerms.sections.some((section) => section.html.includes('Prohibited Items') || section.title.includes('Prohibited')));
 assert.ok(bySlug.Privacy.sections.some((section) => section.html.includes('Office of the Data Protection Commissioner')));
+assert.ok(bySlug.Privacy.sections.some((section) => section.html.includes('OpenAI')));
+assert.ok(bySlug.Privacy.sections.some((section) => section.html.includes('background location')));
+assert.ok(bySlug.DeleteAccount.sections.some((section) => section.html.includes('privacy@dashdrop.ke')));
+assert.ok(bySlug.DeleteAccount.sections.some((section) => section.html.includes('Data that may be retained') || section.title.includes('retained')));
+assert.ok(bySlug.CommunityGuidelines.sections.some((section) => section.html.includes('Report a safety issue')));
 assert.ok(bySlug.Accessibility.notice.text.includes('does not claim WCAG certification'));
 assert.ok(bySlug.Complaints.sections.some((section) => section.html.includes('30 days')));
 assert.ok(bySlug.DriverTerms.notice.title.includes('Delivery work only'));

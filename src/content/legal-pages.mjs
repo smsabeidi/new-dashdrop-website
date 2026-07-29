@@ -2,6 +2,8 @@ export const legalNavigation = [
   ['Ride terms', 'RideTerms.html', 'ride-terms'],
   ['Package terms', 'PackageTerms.html', 'package-terms'],
   ['Privacy', 'Privacy.html', 'privacy'],
+  ['Delete account', 'DeleteAccount.html', 'delete-account'],
+  ['Community guidelines', 'CommunityGuidelines.html', 'community-guidelines'],
   ['Accessibility', 'Accessibility.html', 'accessibility'],
   ['Complaints', 'Complaints.html', 'complaints'],
   ['Driver terms', 'DriverTerms.html', 'driver-terms'],
@@ -180,11 +182,11 @@ export const legalPages = [
     description: 'How DashDrop collects, uses, shares, stores and protects personal data in Kenya.',
     eyebrow: 'Legal',
     heading: 'Privacy Notice',
-    effective: 'Last updated on the current site: 1 January 2025',
-    lead: 'This notice explains how DashDrop Ventures handles personal data across its website, customer app, driver app, support channels and related services.',
+    effective: 'Last updated: 28 July 2026',
+    lead: 'This notice explains how DashDrop Ventures handles personal data across the DashDrop rider app, DashDrop Driver app, website, support channels and related ride and delivery services.',
     notice: {
-      title: 'Source and naming',
-      text: 'The current site calls the document a Privacy Policy. This page uses the clearer industry-standard name Privacy Notice while preserving the published substance.'
+      title: 'One notice for both apps',
+      text: 'DashDrop and DashDrop Driver use different permissions and collect different information. Rider location is foreground-only. Driver location may continue in the background while the driver has chosen to be online so dispatch and active-job tracking can work.'
     },
     source: {
       href: privacyPdf,
@@ -206,20 +208,22 @@ export const legalPages = [
         html: `
           <h3>Customers</h3>
           <ul>
-            <li>name, phone number, email, authentication details, profile photo and preferences;</li>
-            <li>pickup and drop-off addresses, recipient details, item descriptions, instructions, history, status and proof of delivery;</li>
-            <li>payment method type, M-Pesa or card reference, transaction references and payment history;</li>
-            <li>device, IP address, browser, app version, interactions, crash reports and performance data;</li>
-            <li>support messages, feedback and communication history; and</li>
-            <li>inferences about service preferences drawn from delivery history and use.</li>
+            <li>name, phone number, optional email, authentication identifiers, optional profile photo, language and notification preferences;</li>
+            <li>precise or approximate foreground location when permission is granted, manually entered locations, saved places, pickup and destination addresses;</li>
+            <li>ride and delivery requests, recipient details, item descriptions, instructions, route, status, history and proof of delivery;</li>
+            <li>payment method type, M-Pesa number used for an STK push, payment status, receipt reference, transaction records and ride credit;</li>
+            <li>push token, app version, device identifier used for notifications, IP address, security events, crash reports and performance data;</li>
+            <li>trip chat, support messages, safety reports, attachments, feedback and communication history; and</li>
+            <li>ratings, favourite drivers and service preferences.</li>
           </ul>
           <h3>Drivers and riders</h3>
           <ul>
-            <li>account and profile information;</li>
-            <li>National ID or passport, driving licence, Certificate of Good Conduct and KRA PIN;</li>
-            <li>vehicle, payout, delivery, performance and earnings information;</li>
-            <li>device, app, support and communication data; and</li>
-            <li>GPS location while the Driver App is open and the driver is available or completing a delivery.</li>
+            <li>account, profile, phone, optional email and profile-photo information;</li>
+            <li>identity-verification status and documents submitted for onboarding, which may include National ID or passport, driving licence, vehicle registration, insurance and supporting documents;</li>
+            <li>vehicle, eligibility, availability, offers, jobs, ratings, performance, earnings, ledger and payout information;</li>
+            <li>camera photos captured as proof of pickup or delivery for courier jobs;</li>
+            <li>device, notification, app, support, safety and communication data; and</li>
+            <li>precise GPS location while online or completing a job, including background location when the driver has chosen to remain online and the device permits it.</li>
           </ul>
           <h3>Recipients and visitors</h3>
           <p>For recipients, DashDrop receives a name, delivery address, phone number, instructions and proof-of-delivery information from the sending customer. For visitors, it may receive browser, device, IP, page-interaction and form or support information.</p>
@@ -229,8 +233,8 @@ export const legalPages = [
         id: 'sensitive-data',
         title: '3. Sensitive personal data',
         html: `
-          <p>The current policy says identity documents, driving licence details and Certificates of Good Conduct are collected for driver and rider verification. It states that this information is collected with separate explicit consent, encrypted, access-restricted and used only for the verification and safety purpose for which it was collected.</p>
-          <p>DashDrop says it does not use sensitive data for marketing, share it with advertisers or sell it. If biometric verification is introduced later, the current policy says DashDrop will update the notice, give affected users advance notice, seek explicit consent and provide a non-biometric alternative where technically feasible.</p>
+          <p>Driver identity, licence and vehicle documents are used for onboarding, eligibility, safety, fraud prevention and legal compliance. Identity checks may be performed by an identity-verification provider. Provider results and verification status are returned to DashDrop; the provider may process identity-document and facial-verification data under the notice presented in its verification flow.</p>
+          <p>DashDrop does not sell sensitive personal data or share it with advertisers. Access is limited to authorised personnel and contracted providers that need the information for the stated purpose.</p>
         `
       },
       {
@@ -238,8 +242,8 @@ export const legalPages = [
         title: '4. Why the data is used',
         html: `
           <p>DashDrop’s published lawful bases are contract performance, legal obligation, legitimate interests, explicit consent and, in exceptional safety situations, vital interests.</p>
-          <p>Data is used to create and verify accounts, connect customers with available drivers and riders, process and track deliveries, provide live tracking, calculate estimates, process payments and earnings, issue records, send service communications, prevent fraud and unsafe activity, resolve support issues, improve the platform, comply with legal obligations and enforce platform terms.</p>
-          <p>DashDrop states that it does not sell personal information, build behavioural advertising profiles, use personal data for significant automated decisions without human review, or train third-party AI models.</p>
+          <p>Data is used to create and verify accounts, connect customers with available drivers, dispatch and track rides and deliveries, calculate estimates, process payments and earnings, provide receipts, send service communications, prevent fraud and unsafe activity, resolve support issues, improve reliability, comply with legal obligations and enforce platform terms.</p>
+          <p>DashDrop does not sell personal information or use it for third-party behavioural advertising. Automated tools may help with dispatch, fraud signals and support, but account or safety decisions that have a significant effect should be reviewable by an authorised person.</p>
         `
       },
       {
@@ -247,7 +251,9 @@ export const legalPages = [
         title: '5. How information is shared',
         html: `
           <p>Information is shared between customers, drivers and recipients only as needed to complete a delivery. This may include names, contact details, addresses, instructions, the driver’s profile and vehicle information, live location during the delivery and delivery status.</p>
-          <p>DashDrop also uses contracted providers for payments, hosting, communications, mapping, analytics, support, fraud prevention and identity verification. Information may be disclosed to courts, regulators, law enforcement or other authorities when lawfully required, or transferred as part of a corporate transaction subject to appropriate protections.</p>
+          <p>DashDrop uses contracted providers for cloud hosting and authentication, mapping and places, push notifications, phone verification, M-Pesa payment processing, driver identity verification, private media storage, diagnostics and customer support. Current product integrations include Supabase, Google Maps and Places, Firebase Cloud Messaging, Safaricom Daraja, an approved SMS provider, Didit and OpenAI. A provider receives only the information needed for its function and must handle it under contract and applicable law.</p>
+          <p>Support messages are sent to OpenAI to generate a proposed response only after the user chooses the AI assistant. A user can choose human support instead, in which case the support turn is queued without OpenAI processing. The service applies automated redaction to common secrets such as passwords, one-time codes and access tokens before model processing, and can route a conversation to a human support or safety workflow. Users should not place payment PINs, passwords, one-time codes or unrelated sensitive documents in support chat.</p>
+          <p>Information may also be disclosed to courts, regulators, law enforcement or other authorities when lawfully required, or transferred as part of a corporate transaction subject to appropriate protections.</p>
           <p>Recipient information is used to complete and evidence the delivery. The policy says it is not used to create a recipient marketing profile without consent.</p>
         `
       },
@@ -255,7 +261,8 @@ export const legalPages = [
         id: 'location-cookies',
         title: '6. Location, maps and cookies',
         html: `
-          <p>The customer materials state that pickup and drop-off locations are collected, but continuous background location is not collected from customer devices. For drivers, location is described as periodic while the Driver App is open and the driver is available, and more frequent during an active delivery. The policy states that location sharing ends when the delivery is completed or cancelled.</p>
+          <p>The rider app uses foreground location, when allowed, to set pickup, estimate a fare, show nearby drivers and support an active trip. Riders can enter an address manually if they do not grant location access. The rider app does not request continuous background location.</p>
+          <p>The Driver app uses precise location to make an online driver available for dispatch, calculate proximity, show progress and support ride or delivery safety. When a driver deliberately goes online, location updates may continue while the app is in the background or the screen is off. The driver can stop this processing by going offline, ending the job where applicable, or changing device permission settings.</p>
           <p>DashDrop uses Google Maps Platform or equivalent mapping services for addresses, routing and tracking. Website technologies may include strictly necessary, functional, analytics, security and consent-based marketing cookies. Optional cookies can be managed through the cookie controls made available on the website or through browser settings.</p>
         `
       },
@@ -289,7 +296,8 @@ export const legalPages = [
         title: '8. Your rights and account deletion',
         html: `
           <p>Under the published policy, you may request access, correction, deletion, restriction, objection, portability or withdrawal of consent. Email <a href="mailto:privacy@dashdrop.ke">privacy@dashdrop.ke</a>. DashDrop may verify your identity before acting on a request.</p>
-          <p>You can request account deletion in app through Profile, Account Settings, Delete Account; by emailing privacy@dashdrop.ke with the subject “Account Deletion Request”; or through in-app support. The policy states that verified accounts are deactivated within 5 business days and data not subject to a retention duty is deleted or anonymised within 30 days.</p>
+          <p>Riders can initiate account deletion in the app through <strong>Profile → Delete account</strong>. Drivers can initiate deletion through <strong>Settings → Delete account</strong>. Anyone who cannot use the app can follow the verified-request path on <a href="DeleteAccount.html">Delete your DashDrop account</a> or email privacy@dashdrop.ke with the subject “Account deletion request”.</p>
+          <p>After an authenticated deletion request is accepted, DashDrop disables access, revokes active sessions and removes or anonymises direct profile identifiers. Operational, financial, fraud, dispute and safety records may be retained only for the applicable purpose and period described in this notice or required by law. A deletion request does not erase another person’s records or information DashDrop must preserve for an unresolved claim or legal duty.</p>
           <p>If you are dissatisfied with DashDrop’s response, you may complain to Kenya’s Office of the Data Protection Commissioner at <a href="https://www.odpc.go.ke/" target="_blank" rel="noopener">odpc.go.ke</a>.</p>
         `
       },
@@ -297,7 +305,7 @@ export const legalPages = [
         id: 'security-transfers',
         title: '9. Security and international transfers',
         html: `
-          <p>The current policy describes encryption in transit, encryption of sensitive information at rest, access controls, multi-factor authentication for internal systems, vulnerability testing, staff training, processor contracts and an incident-response plan. No internet service can guarantee absolute security.</p>
+          <p>DashDrop uses HTTPS in transit, database access controls, row-level access rules, server-side secret isolation, private storage for restricted media and operational monitoring. Access to production information is limited by role. No internet service can guarantee absolute security.</p>
           <p>Some technology providers may process data outside Kenya, including in the United States, European Union and South Africa. The policy states that DashDrop uses transfer agreements, consent, contractual necessity or another lawful safeguard under Kenyan law. A copy of the applicable transfer mechanism may be requested from privacy@dashdrop.ke.</p>
         `
       },
@@ -308,6 +316,181 @@ export const legalPages = [
           <p>DashDrop is not intended for people under 18 and says it does not knowingly collect their personal data. Material changes to the privacy notice are to be communicated through email, the app or website, with fresh consent where consent-based processing materially changes.</p>
           <address>DashDrop Ventures<br>3 Ojijo Plaza, Ojijo Road<br>Nairobi, P.O. Box 100187, 00101 Jamia<br>Kenya</address>
           <p>General: <a href="mailto:info@dashdrop.ke">info@dashdrop.ke</a><br>Privacy and data requests: <a href="mailto:privacy@dashdrop.ke">privacy@dashdrop.ke</a></p>
+        `
+      }
+    ]
+  },
+  {
+    slug: 'DeleteAccount',
+    key: 'delete-account',
+    title: 'Delete Your DashDrop Account | DashDrop',
+    description: 'How riders and drivers can request deletion of a DashDrop account and understand which data is deleted or lawfully retained.',
+    eyebrow: 'Privacy choices',
+    heading: 'Delete your DashDrop account',
+    effective: 'Last updated: 28 July 2026',
+    lead: 'Riders and drivers can initiate account deletion in the app. If you no longer have the app or cannot sign in, use the verified request path below.',
+    notice: {
+      title: 'Use the in-app option when you can',
+      text: 'An authenticated in-app request is the fastest and safest route because it confirms that you control the account. Finish or cancel any active ride or delivery before requesting deletion.'
+    },
+    sections: [
+      {
+        id: 'in-app',
+        title: '1. Delete your account in the app',
+        html: `
+          <h3>DashDrop rider app</h3>
+          <ol>
+            <li>Open DashDrop and sign in.</li>
+            <li>Open <strong>Profile</strong>.</li>
+            <li>Choose <strong>Delete account</strong>.</li>
+            <li>Read the consequences and confirm <strong>Delete</strong>.</li>
+          </ol>
+          <h3>DashDrop Driver app</h3>
+          <ol>
+            <li>Go offline and finish or cancel any active job.</li>
+            <li>Open <strong>Settings</strong>.</li>
+            <li>Choose <strong>Delete account</strong>.</li>
+            <li>Read the consequences and confirm <strong>Delete</strong>.</li>
+          </ol>
+          <p>The request signs you out and disables the account after it is accepted. Deleting the app from your phone does not delete your DashDrop account.</p>
+        `
+      },
+      {
+        id: 'without-app',
+        title: '2. Request deletion without the app',
+        html: `
+          <p>Email <a href="mailto:privacy@dashdrop.ke?subject=Account%20deletion%20request">privacy@dashdrop.ke</a> from the email connected to your account, or include the phone number used to sign in and state whether the account is a rider or driver account. Use the subject <strong>Account deletion request</strong>.</p>
+          <p>DashDrop will verify account ownership through a trusted contact already associated with the account. Never send a password, M-Pesa PIN, card PIN or one-time sign-in code. A request will not be refused only because you no longer have the app.</p>
+          <p><a href="mailto:privacy@dashdrop.ke?subject=Account%20deletion%20request">Start an account deletion request by email</a></p>
+        `
+      },
+      {
+        id: 'deleted',
+        title: '3. Data deleted or anonymised',
+        html: `
+          <p>After a verified request is accepted, DashDrop disables login, revokes active sessions and deletes or anonymises personal data that is no longer needed. This includes, as applicable:</p>
+          <ul>
+            <li>the account name, optional email, profile image and direct phone identifier;</li>
+            <li>saved places, favourite-driver selections and notification preferences;</li>
+            <li>active device and push-notification tokens;</li>
+            <li>unused payment credentials or tokens that are not part of a required transaction record; and</li>
+            <li>support content and uploaded documents when they are not connected to an unresolved safety, fraud, payment or legal matter.</li>
+          </ul>
+          <p>DashDrop may anonymise a record instead of deleting it when the remaining record can no longer reasonably be linked to you and is needed for service measurement, accounting or platform integrity.</p>
+        `
+      },
+      {
+        id: 'retained',
+        title: '4. Data that may be retained',
+        html: `
+          <p>Some records cannot be erased immediately because DashDrop, another user or an authority may need them for a legitimate and lawful purpose. These may include:</p>
+          <ul>
+            <li>ride, delivery, receipt, payout, ledger, tax and reconciliation records;</li>
+            <li>safety incidents, insurance matters, fraud signals, charge disputes and account-enforcement records;</li>
+            <li>records needed to establish, exercise or defend a legal claim; and</li>
+            <li>information an applicable law, court, regulator or law-enforcement authority requires DashDrop to preserve.</li>
+          </ul>
+          <p>Retained records are restricted to the relevant purpose and retention period, and direct identifiers are removed or minimised where reasonably possible. See <a href="Privacy.html#retention">How long information is kept</a> in the Privacy Notice.</p>
+        `
+      },
+      {
+        id: 'timing',
+        title: '5. Verification, timing and active services',
+        html: `
+          <p>An authenticated in-app request begins processing after confirmation. A request made without the app requires ownership verification before DashDrop changes the account. DashDrop will confirm the result through the verified contact channel where reasonably possible.</p>
+          <p>Deletion is blocked while a rider has an active trip or while a driver is online or has an active job. Outstanding balances, refunds, charge disputes, payouts or safety investigations may need to be resolved before related records can be closed, but they do not permit DashDrop to keep unrelated profile data indefinitely.</p>
+        `
+      },
+      {
+        id: 'consequences',
+        title: '6. What deletion means',
+        html: `
+          <p>Account deletion is intended to be permanent. You will lose access to ride or delivery history, saved places, favourites, account preferences and in-app support history. A driver may also lose access to onboarding status, documents, vehicle records, earnings views and future offers.</p>
+          <p>Download or save any receipts and information you need before confirming. Creating another account later does not restore the deleted account, ratings, promotions, eligibility or preferences.</p>
+        `
+      },
+      {
+        id: 'help',
+        title: '7. Questions or a delayed request',
+        html: `
+          <p>If you have not received a verification or status update, email <a href="mailto:privacy@dashdrop.ke">privacy@dashdrop.ke</a> and include the date of your request. For a complaint about how a deletion request was handled, follow <a href="Complaints.html">Complaints and Appeals</a>.</p>
+          <p>You may also complain to Kenya’s Office of the Data Protection Commissioner at <a href="https://www.odpc.go.ke/" target="_blank" rel="noopener">odpc.go.ke</a>. This page does not limit any right available under applicable data-protection law.</p>
+        `
+      }
+    ]
+  },
+  {
+    slug: 'CommunityGuidelines',
+    key: 'community-guidelines',
+    title: 'Community Guidelines | DashDrop',
+    description: 'Safety, respect, communication, prohibited conduct, reporting and account-enforcement standards for the DashDrop community.',
+    eyebrow: 'Safety and conduct',
+    heading: 'Community Guidelines',
+    effective: 'Published: 28 July 2026',
+    lead: 'These guidelines apply to riders, passengers, senders, recipients, drivers, couriers and anyone communicating through DashDrop.',
+    notice: {
+      title: 'Safety comes before the trip',
+      text: 'DashDrop is not an emergency-response service. If someone is in immediate danger, move to a safe place and contact the appropriate local emergency service first.'
+    },
+    sections: [
+      {
+        id: 'respect',
+        title: '1. Respect every person',
+        html: `
+          <p>Treat people fairly and with dignity. Harassment, intimidation, threats, stalking, unwanted sexual conduct, assault, bullying and degrading language are not allowed.</p>
+          <p>Do not discriminate because of race, colour, ethnicity, nationality, religion, sex, pregnancy, sexual orientation, gender identity, disability, age or another status protected by law. Reasonable, safety-related accessibility requests should be treated seriously.</p>
+        `
+      },
+      {
+        id: 'safe-use',
+        title: '2. Use the service safely',
+        html: `
+          <ul>
+            <li>Confirm the driver, rider, vehicle, plate, pickup and recipient before a handoff.</li>
+            <li>Do not drive dangerously, operate while impaired, carry an unauthorised passenger or ask another person to use your driver account.</li>
+            <li>Do not carry unlawful, dangerous or prohibited items.</li>
+            <li>Do not pressure someone to pay outside the app, share a PIN before the correct step, or cancel for a false reason.</li>
+            <li>Do not use DashDrop to facilitate exploitation, violence, theft, fraud or another unlawful act.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'communications',
+        title: '3. Keep communications relevant',
+        html: `
+          <p>Trip chat, calls, delivery instructions, support chat, ratings and feedback must relate to the ride, delivery, account or support issue. Do not send spam, scams, sexual content, hate speech, malicious links, another person’s private information or content that infringes intellectual-property rights.</p>
+          <p>Do not continue contacting another user after the ride or delivery unless it is reasonably necessary to resolve that service. Never publish another person’s location, phone number, identity document, payment information or private messages.</p>
+        `
+      },
+      {
+        id: 'report',
+        title: '4. Report a concern',
+        html: `
+          <p>Use <strong>Report a safety issue</strong> or Help in the app when available. Include the trip or delivery reference, time, location, what happened and relevant evidence. You can also email <a href="mailto:info@dashdrop.ke?subject=Community%20safety%20report">info@dashdrop.ke</a>.</p>
+          <p>DashDrop reviews safety, harassment, fraud and illegal-content reports by priority. A report should be made honestly. Knowingly false reports, retaliation and attempts to manipulate a rating or investigation may lead to account action.</p>
+        `
+      },
+      {
+        id: 'moderation',
+        title: '5. Review and enforcement',
+        html: `
+          <p>DashDrop may remove content, limit contact, pause dispatch, suspend an account, request more information or permanently deactivate access when needed to protect users, investigate a report, comply with law or enforce platform terms. Serious violence, sexual misconduct, discrimination, fraud, account sharing and prohibited items may result in immediate action.</p>
+          <p>Where appropriate, DashDrop considers the available evidence, severity, context, prior reports and risk of recurrence. Information may be preserved or shared with an authority when lawfully required.</p>
+        `
+      },
+      {
+        id: 'appeals',
+        title: '6. Decisions and appeals',
+        html: `
+          <p>If an account decision is eligible for review, the notice should explain how to respond. Follow the <a href="Complaints.html">Complaints and Appeals</a> process and provide any evidence that was not considered. An appeal does not automatically restore access while a safety or legal risk remains.</p>
+        `
+      },
+      {
+        id: 'privacy',
+        title: '7. Privacy and support',
+        html: `
+          <p>Reports and messages are handled as described in the <a href="Privacy.html">Privacy Notice</a>. Share only information relevant to the concern. Do not send passwords, payment PINs or one-time codes.</p>
+          <p>General support: <a href="mailto:info@dashdrop.ke">info@dashdrop.ke</a><br>Privacy: <a href="mailto:privacy@dashdrop.ke">privacy@dashdrop.ke</a><br>Formal legal notices: <a href="mailto:legal@dashdrop.ke">legal@dashdrop.ke</a></p>
         `
       }
     ]

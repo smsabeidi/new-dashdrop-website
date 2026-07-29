@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DashDrop — Enterprise SEO Audit (2026-07-28)</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#0d1b2a; --muted:#5b6b7b;
+    --line:#e4e8ee; --brand:#0176d3; --brand-ink:#0a5aa8;
+    --crit:#c81e1e; --high:#e8590c; --med:#b7791f; --low:#3b7d3b; --good:#127a4b;
+    --chip:#eef2f7;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0c1016;--panel:#141a22;--ink:#e8edf3;--muted:#9fb0c0;--line:#243040;
+      --brand:#4aa3ff;--brand-ink:#8cc5ff;--chip:#1c2531;
+      --crit:#ff6b6b;--high:#ff9a52;--med:#e9c46a;--low:#7ac77a;--good:#3ecf8e;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink);font-weight:700}
+  h1{font-size:30px;line-height:1.2;margin:.3em 0 .1em}
+  h2{font-size:22px;margin:2.2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+  h3{font-size:16px;margin:1.4em 0 .3em}
+  .sub{color:var(--muted);font-size:14px}
+  p{margin:.6em 0}
+  code{background:var(--chip);padding:.1em .4em;border-radius:5px;font-size:.88em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px;box-shadow:var(--shadow);margin:18px 0}
+  /* score hero */
+  .hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .gauge{--v:38;width:150px;height:150px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--crit) calc(var(--v)*1%), var(--line) 0);
+    display:grid;place-items:center;position:relative}
+  .gauge::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--panel)}
+  .gauge .num{position:relative;z-index:1;text-align:center}
+  .gauge .num b{font-size:38px;display:block;line-height:1}
+  .gauge .num span{font-size:12px;color:var(--muted)}
+  .verdict h3{margin:.1em 0 .2em;font-size:18px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:.2em .7em;border-radius:999px;color:#fff}
+  .pill.crit{background:var(--crit)} .pill.poor{background:var(--high)}
+  /* category bars */
+  .cat{display:grid;grid-template-columns:200px 46px 1fr 46px;gap:10px;align-items:center;margin:.5em 0;font-size:14px}
+  .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:6px}
+  .bar > i.b-lo{background:var(--crit)} .bar > i.b-mid{background:var(--med)} .bar > i.b-hi{background:var(--good)}
+  .cat .w{color:var(--muted);font-size:12px;text-align:right}
+  .cat .s{font-weight:700;text-align:right}
+  /* tables */
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  td.no{color:var(--crit);font-weight:700}
+  td.yes{color:var(--good);font-weight:700}
+  tr:hover td{background:var(--chip)}
+  /* findings */
+  .f{border-left:4px solid var(--line);padding:2px 0 2px 16px;margin:18px 0}
+  .f.crit{border-color:var(--crit)} .f.high{border-color:var(--high)}
+  .f.med{border-color:var(--med)} .f.low{border-color:var(--low)}
+  .f .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .f.crit .tag{color:var(--crit)} .f.high .tag{color:var(--high)}
+  .f.med .tag{color:var(--med)} .f.low .tag{color:var(--low)}
+  .f h3{margin:.15em 0 .3em}
+  .f .meta{font-size:13px;color:var(--muted);margin:.5em 0 0}
+  .f .meta b{color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.6em}
+  .kv{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:12.5px}
+  .kv b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .note{font-size:13px;color:var(--muted);background:var(--chip);border-radius:10px;padding:12px 14px}
+  ol.road{padding-left:20px} ol.road li{margin:.5em 0}
+  .foot{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}.cat{grid-template-columns:120px 34px 1fr 34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Enterprise SEO Audit · Confidential</div>
+  <h1>DashDrop Public Website — SEO Audit</h1>
+  <p class="sub">Target: production build <code>dist/</code> (27 routes) &nbsp;·&nbsp; Market: Kenya &nbsp;·&nbsp; Date: 28 July 2026 &nbsp;·&nbsp; Method: <code>claude-seo</code> v2.2.4 skills + manual senior review</p>
+</header>
+
+<div class="panel hero">
+  <div class="gauge" style="--v:38"><div class="num"><b>38</b><span>/ 100</span></div></div>
+  <div class="verdict">
+    <span class="pill crit">CRITICAL — NOT LAUNCH-READY</span>
+    <h3>Excellent copy trapped in a non-indexable, dev-mode shell.</h3>
+    <p style="margin:.3em 0 0">Content quality scores <b>96–97/100</b> on the plugin's QRG model — the writing is genuinely strong. But the site is technically near-invisible to search and AI engines: <b>every content image is JavaScript-only</b>, <b>0 of 28 pages carry structured data, canonical, or social tags</b>, there is <b>no sitemap or robots.txt</b>, and the production pages still ship an <b>in-browser dev editor + React/Babel from a CDN</b>. The score is dragged down almost entirely by fixable engineering, not content.</p>
+  </div>
+</div>
+
+<h2>Category scorecard</h2>
+<div class="panel">
+  <div class="cat"><span>Content Quality</span><span class="s">78</span><span class="bar"><i class="b-hi" style="width:78%"></i></span><span class="w">23%</span></div>
+  <div class="cat"><span>On-Page SEO</span><span class="s">48</span><span class="bar"><i class="b-mid" style="width:48%"></i></span><span class="w">20%</span></div>
+  <div class="cat"><span>AI Search / GEO</span><span class="s">25</span><span class="bar"><i class="b-lo" style="width:25%"></i></span><span class="w">10%</span></div>
+  <div class="cat"><span>Technical SEO</span><span class="s">25</span><span class="bar"><i class="b-lo" style="width:25%"></i></span><span class="w">22%</span></div>
+  <div class="cat"><span>Performance (CWV)</span><span class="s">15</span><span class="bar"><i class="b-lo" style="width:15%"></i></span><span class="w">10%</span></div>
+  <div class="cat"><span>Images</span><span class="s">6</span><span class="bar"><i class="b-lo" style="width:6%"></i></span><span class="w">5%</span></div>
+  <div class="cat"><span>Schema / Structured Data</span><span class="s">5</span><span class="bar"><i class="b-lo" style="width:5%"></i></span><span class="w">10%</span></div>
+  <p class="note" style="margin-top:16px">Weights are the <code>claude-seo</code> default model. Performance is scored from static evidence (render-blocking scripts, JS-gated LCP) because live Lighthouse could not run in this sandbox — see Methodology. A live Core Web Vitals run is likely to confirm, not improve, this band.</p>
+</div>
+
+<h2>Methodology &amp; evidence base</h2>
+<div class="panel">
+  <p>This audit was produced by driving the <code>claude-seo</code> plugin's bundled analyzers against the compiled site, cross-checked with a manual senior review of source.</p>
+  <h3>Skills / tools executed (real output)</h3>
+  <div class="grid2">
+    <div class="kv"><b>parse_html.py</b>× 28 pages — titles, meta, canonical, OG/Twitter, JSON-LD, heading counts, images/alt, word count, hreflang</div>
+    <div class="kv"><b>content_quality.py</b>× 6 pages — QRG-aligned quality, filler, AI-pattern, density → 96–97/100</div>
+    <div class="kv"><b>sitemap_discovery.py</b> — no sitemap / robots discoverable</div>
+    <div class="kv"><b>Manual review</b> — source, build compiler, dist output, CSS, dependency graph</div>
+  </div>
+  <h3 style="margin-top:1.2em">Tools that could not run here (environment, not site)</h3>
+  <p class="note"><code>unlighthouse_run.py</code>, <code>render_page.py</code>, <code>pagespeed_check.py</code>, <code>agent_ux_check.py</code> require fetching a live URL. The plugin's SSRF-safe fetcher blocks <code>localhost</code> (by design) and this sandbox's egress proxy blocks the external Vercel URL. Run them from your own machine against the deployed site: <code>claude-seo run unlighthouse_run.py https://&lt;your-domain&gt; --device mobile</code> for field-accurate CWV, and <code>claude-seo run agent_ux_check.py https://&lt;your-domain&gt;</code> for the AI-agent view.</p>
+</div>
+
+<h2>Per-page SEO signal matrix</h2>
+<div class="panel">
+  <p class="sub" style="margin-top:0">Extracted by <code>parse_html.py</code>. <b>Canonical, OG, Twitter, Schema, Hreflang = 0 across all 28 files.</b> Title target 30–60 chars.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Route</th><th>Title len</th><th>Desc len</th><th>Canonical</th><th>H1s</th><th>Schema</th><th>OG</th><th>Words</th><th>&lt;img&gt; no-alt</th></tr></thead>
+    <tbody>
+      <tr><td>index.html</td><td class="no">71</td><td>134</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>206</td><td class="no">—*</td></tr>
+      <tr><td>Vehicles.html</td><td>35</td><td>145</td><td class="no">✗</td><td class="no">5</td><td class="no">0</td><td class="no">0</td><td>166</td><td class="no">3</td></tr>
+      <tr><td>Locations.html</td><td>56</td><td>144</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td class="no">118</td><td class="no">3</td></tr>
+      <tr><td>Safety.html</td><td class="no">17</td><td>133</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>267</td><td class="no">3</td></tr>
+      <tr><td>Careers.html</td><td class="no">63</td><td>124</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>375</td><td class="no">3</td></tr>
+      <tr><td>Blog.html</td><td class="no">17</td><td>131</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td class="no">155</td><td class="no">3</td></tr>
+      <tr><td>Partners.html</td><td class="no">19</td><td>147</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td class="no">157</td><td class="no">3</td></tr>
+      <tr><td>WhyDashDrop.html</td><td class="no">12</td><td>133</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>309</td><td class="no">3</td></tr>
+      <tr><td>Why Lime.html <span class="sub">(orphan)</span></td><td class="no">12</td><td>133</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>309</td><td class="no">3</td></tr>
+      <tr><td>Lime Home.html <span class="sub">(orphan)</span></td><td class="no">71</td><td>134</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>206</td><td class="no">—*</td></tr>
+      <tr><td>Privacy.html</td><td>25</td><td>80</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>1534</td><td>0</td></tr>
+      <tr><td>DriverTerms.html</td><td>35</td><td>93</td><td class="no">✗</td><td>1</td><td class="no">0</td><td class="no">0</td><td>917</td><td>0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">*Homepage content imagery is rendered via <code>&lt;image-slot&gt;</code> custom elements, so <code>parse_html</code> counts <b>zero</b> real <code>&lt;img&gt;</code> tags — the images are invisible to the parser exactly as they are to a crawler. Sitewide: 200 <code>&lt;image-slot&gt;</code> elements, 48 real <code>&lt;img&gt;</code> tags, <b>48/48 with empty alt</b>.</p>
+</div>
+
+<h2>Findings — Critical</h2>
+
+<div class="f crit">
+  <span class="tag">Critical · C1</span>
+  <h3>Production ships an in-browser dev editor + React/Babel from a CDN</h3>
+  <p>7 pages (home, Vehicles, the <code>why</code> hub) load <code>react.development.js</code> + <code>react-dom.development.js</code> + <code>@babel/standalone</code> (~2.5&nbsp;MB) from <code>unpkg.com</code> and transpile <code>tweaks-panel.jsx</code> (an internal design-tweak UI) in the browser. Every page also loads a 643-line image editor, <code>image-slot.js</code>, render-blocking in <code>&lt;head&gt;</code>.</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>Multi-MB payload + main-thread transpilation on mobile; hard runtime dependency on a third-party CDN; internal tooling exposed publicly.</div>
+    <div class="kv"><b>Evidence</b><code>dist/index.html:433–437</code>, <code>&lt;script src="image-slot.js"&gt;</code> at head line 6.</div>
+    <div class="kv"><b>First principle (THINK)</b>A static marketing page needs zero client framework; anything shipped is pure cost.</div>
+    <div class="kv"><b>Falsifiable (ACCEPT)</b>Remove the block → DOM identical, and Lighthouse TBT/LCP drop sharply. If they don't, the images were the bottleneck (see C2).</div>
+  </div>
+  <p class="meta"><b>Unblocks:</b> C2, Performance. <b>Leading indicator:</b> total transferred bytes on <code>/</code> (mobile) should fall from multi-MB to &lt;300&nbsp;KB.</p>
+</div>
+
+<div class="f crit">
+  <span class="tag">Critical · C2</span>
+  <h3>All content images are JavaScript-only and have no alt text</h3>
+  <p>200 <code>&lt;image-slot&gt;</code> custom elements render images client-side via shadow DOM (<code>image-slot.js:240</code>) with a hardcoded <code>alt=""</code>. There are zero real <code>&lt;img&gt;</code> for content. With JS off/slow, or to a crawler/AI bot, the site is a text skeleton with no imagery.</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>No image SEO, no image-search traffic, JS-gated LCP, and WCAG 1.1.1 failure — descriptive <code>placeholder</code> text is discarded instead of used as alt.</div>
+    <div class="kv"><b>Evidence</b><code>parse_html</code> sees 0 <code>&lt;img&gt;</code> on the homepage; 48/48 real imgs sitewide have empty alt.</div>
+    <div class="kv"><b>First principle (THINK)</b>The build already compiles 3 app screenshots to static <code>&lt;img&gt;</code> (<code>migrate-static-site.mjs:73–84</code>) — extend that to all slots.</div>
+    <div class="kv"><b>Falsifiable (ACCEPT)</b>After compiling to <code>&lt;img alt&gt;</code>, <code>parse_html</code> should report 200+ images with non-empty alt and 0 image-slots.</div>
+  </div>
+  <p class="meta"><b>Unblocks:</b> Images, Performance (LCP), AI-search. <b>Leading indicator:</b> Search Console "Images" impressions &gt; 0.</p>
+</div>
+
+<div class="f crit">
+  <span class="tag">Critical · C3</span>
+  <h3>161 images hot-linked from the original brand's CDN (<code>img.li.me</code>)</h3>
+  <p>Every hero/feature photo except the 3 app screenshots is served from Lime's image server, including files named <code>Seattle_LimeGlider_Photo_3.jpg</code>, <code>lime_Charleston_m.jpeg</code>, <code>US_Boulder_lime.jpeg</code>. A "Kenya rides &amp; delivery" brand is displaying a competitor's US-city e-scooter photography.</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>Brand-integrity failure, copyright/hot-linking exposure, and total reliability dependence on a third party that can rehost or block referrers at any time.</div>
+    <div class="kv"><b>Evidence</b>161 <code>img.li.me</code> references across all 27 pages; deliberately deferred per <code>public-launch-readiness-report.md:89</code>.</div>
+  </div>
+  <p class="meta"><b>Depends on:</b> C2 (fix both when converting to static <code>&lt;img&gt;</code>). <b>Leading indicator:</b> zero external image hosts in the built HTML.</p>
+</div>
+
+<div class="f crit">
+  <span class="tag">Critical · C4</span>
+  <h3>Zero structured data on the entire site</h3>
+  <p><code>parse_html</code> finds no JSON-LD on any of 28 pages. For a ride-hailing + delivery brand this omits <code>Organization</code>, <code>LocalBusiness</code>/<code>MobilityService</code>, <code>BreadcrumbList</code>, and <code>WebSite</code>+<code>SearchAction</code> — the markup Google and AI engines use to build entity knowledge and rich results.</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>No rich results, weak entity understanding, reduced eligibility for AI-answer citations.</div>
+    <div class="kv"><b>First principle (THINK)</b>Structured data is the machine-readable spine of a brand's identity; a new brand needs it on day one to establish the entity.</div>
+  </div>
+  <p class="meta"><b>Note:</b> Do not add <code>HowTo</code> (deprecated) or new <code>FAQPage</code> for SERP benefit (Google retired FAQ rich results May 2026). <b>Leading indicator:</b> Rich Results Test passes for Organization + LocalBusiness.</p>
+</div>
+
+<div class="f crit">
+  <span class="tag">Critical · C5</span>
+  <h3>No sitemap.xml, no robots.txt, placeholder canonical domain</h3>
+  <p><code>dist/</code> contains neither file, and <code>astro.config.mjs:5</code> sets <code>site</code> to a throwaway Vercel URL (<code>project-nine-rho-57.vercel.app</code>). Crawlers must discover everything by link, and any canonical/OG URLs would point at the wrong host.</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>Slow/incomplete indexation; no crawl directives; canonical signals unusable until the real domain is set.</div>
+    <div class="kv"><b>Fix</b>Install <code>@astrojs/sitemap</code>, set the real <code>site</code>, add <code>robots.txt</code> pointing at the sitemap.</div>
+  </div>
+  <p class="meta"><b>Unblocks:</b> everything indexation-related. <b>Leading indicator:</b> Search Console "Pages" indexed count climbs toward route count.</p>
+</div>
+
+<div class="f crit">
+  <span class="tag">Critical · C6</span>
+  <h3>Old-brand routes are live and indexable, with duplicate content</h3>
+  <p><code>/Lime%20Home</code> and <code>/Why%20Lime</code> are byte-identical duplicates of <code>/</code> and <code>/WhyDashDrop</code>, kept via special-cases in the compiler (<code>migrate-static-site.mjs:144,150,206</code>). Space-in-filename routes are fragile, and three pages share the title "Why DashDrop".</p>
+  <div class="grid2">
+    <div class="kv"><b>Impact</b>Duplicate-content dilution, leaked pre-rebrand identity, ugly <code>%20</code> URLs.</div>
+    <div class="kv"><b>Fix</b>Delete the Lime sources + twins + compiler special-cases; update the two tests that read <code>'Why Lime.html'</code>.</div>
+  </div>
+</div>
+
+<h2>Findings — High</h2>
+
+<div class="f high">
+  <span class="tag">High · H1</span>
+  <h3>Zero canonical tags + duplicate route pairs</h3>
+  <p>0/28 pages have <code>rel=canonical</code>. Meanwhile <code>/Safety</code> ≈ <code>/why/safety</code> (near-identical, identical title + description) and the flat vs nested <code>why/*</code> mirrors all coexist uncanonicalised — classic self-cannibalisation. The only canonicals that exist are on redirect stubs and point (relatively) at the wrong target.</p>
+  <p class="meta"><b>Fix:</b> pick one URL shape per page (keep the clean <code>why/*</code> routes, retire the flat duplicates per root <code>vercel.json</code> intent), emit absolute self-canonicals. <b>Falsifiable:</b> Search Console shows one canonical per cluster, no "Duplicate, Google chose different canonical".</p>
+</div>
+
+<div class="f high">
+  <span class="tag">High · H2</span>
+  <h3>No Open Graph or Twitter cards anywhere</h3>
+  <p>0/28 pages carry <code>og:*</code> or <code>twitter:*</code>. Every share on WhatsApp, Facebook, X, or Slack renders as a bare link with no image, title, or description. In Kenya, WhatsApp is a primary discovery and referral channel — this silently kills social virality.</p>
+  <p class="meta"><b>Fix:</b> add OG/Twitter + a branded <code>og:image</code> per page in <code>PageShell</code>. <b>Leading indicator:</b> WhatsApp/Slack link previews render a card.</p>
+</div>
+
+<div class="f high">
+  <span class="tag">High · H3</span>
+  <h3>13 client-side meta-refresh redirect stubs</h3>
+  <p>Nested clean-URL folders (<code>/about</code>, <code>/careers</code>, …) are <code>&lt;meta http-equiv="refresh"&gt;</code> pages bouncing to the flat <code>.html</code>. Google treats these as weak/soft redirects, and timed refresh is a WCAG 2.2.1 failure.</p>
+  <p class="meta"><b>Fix:</b> replace with Vercel <code>redirects</code> (301) or, better, serve the clean URLs as the canonical pages directly.</p>
+</div>
+
+<div class="f high">
+  <span class="tag">High · H4</span>
+  <h3>Performance / Core Web Vitals: structurally poor on mobile</h3>
+  <p>Even before a live run, the evidence is decisive: LCP is gated behind <code>image-slot.js</code> (hero can't paint until JS executes), the head is render-blocked, 7 pages carry the Babel/React payload, and Poppins is requested twice. On mid-tier Android over Kenyan mobile networks this is a poor-CWV profile.</p>
+  <p class="meta"><b>Verify:</b> <code>claude-seo run unlighthouse_run.py https://&lt;domain&gt; --device mobile</code>. <b>Depends on:</b> C1 + C2 (fixing both is the primary CWV lever).</p>
+</div>
+
+<div class="f high">
+  <span class="tag">High · H5</span>
+  <h3>A <code>&lt;base&gt;</code> tag breaks the <code>why</code> hub's own navigation</h3>
+  <p><code>dist/why/index.html</code> injects <code>&lt;base href="../"&gt;</code>, which rewrites the page's own fragment links (<code>#safety</code>, <code>#community</code>…) to resolve against site root — so clicking the in-page tabs navigates to the homepage instead of scrolling. The same tag is the only reason nested relative asset paths don't 404.</p>
+  <p class="meta"><b>Fix:</b> remove <code>&lt;base&gt;</code> and make asset paths root-absolute at build; restores nav and de-fragilises assets in one change.</p>
+</div>
+
+<div class="f high">
+  <span class="tag">High · H6</span>
+  <h3>Title &amp; heading hygiene</h3>
+  <p>Titles range from 12 chars ("Why DashDrop" ×3 pages) to 71 (homepage, truncates in SERP); many sit outside the 30–60 band. <code>Vehicles.html</code> has 5 <code>&lt;h1&gt;</code> elements, breaking the document outline.</p>
+  <p class="meta"><b>Fix:</b> unique 50–60-char titles with the Kenya + service qualifier; one <code>&lt;h1&gt;</code> per page.</p>
+</div>
+
+<h2>Findings — Medium</h2>
+<div class="f med"><span class="tag">Medium · M1</span><h3>Thin content on key commercial pages</h3><p>Locations (118 words), Blog index (155), Partners (157), Vehicles (166) are thin for pages meant to rank. Expand with genuinely useful, Kenya-specific detail (coverage areas, fare context, vehicle specifics).</p></div>
+<div class="f med"><span class="tag">Medium · M2</span><h3>No hreflang despite bilingual intent + 10-country selector</h3><p>The header offers 10 countries and docs plan English/Kiswahili journeys, but there is no <code>hreflang</code> and the selector is cosmetic (changes a flag, routes nothing). Either ship real locale routing with hreflang or reduce the selector to reality.</p></div>
+<div class="f med"><span class="tag">Medium · M3</span><h3>Two conflicting <code>vercel.json</code></h3><p>Root and <code>dist/</code> configs disagree on <code>why/*</code> routing; the compiler keeps copying the dead one — an "edit the wrong file, nothing happens" trap.</p></div>
+<div class="f med"><span class="tag">Medium · M4</span><h3>Type system is fixed-px and <code>!important</code>-driven</h3><p><code>typography.css</code> loads last with 195 <code>!important</code> rules in fixed <code>px</code> (no <code>rem</code>), overriding ~95 fluid <code>clamp()</code> sizes and failing WCAG 1.4.4 (text won't scale to the user's font-size setting).</p></div>
+<div class="f med"><span class="tag">Medium · M5</span><h3>Brand blue fails text contrast</h3><p><code>--lime: #0176d3</code>…<code>#0191ff</code> on white ≈ 3.2:1 (AA needs 4.5:1), and it's explicitly used "for small text on white" — same ratio for white text on primary buttons. Darken for text/label use.</p></div>
+<div class="f med"><span class="tag">Medium · M6</span><h3>Landmark &amp; skip-link gaps</h3><p>No <code>&lt;main&gt;</code> on the homepage or <code>why</code> hub; multiple unlabeled <code>&lt;nav&gt;</code> landmarks; no "skip to content" link on any page.</p></div>
+
+<h2>Findings — Low</h2>
+<div class="f low"><span class="tag">Low · L1</span><h3>Dead / stale sources &amp; shipped scratch assets</h3><p><code>project/*.css|*.js</code> are never built yet the README says to edit them (and two are stale/divergent); <code>project/scraps/</code> (34 QA screenshots) ship publicly to <code>dist/scraps/</code>; ~85&nbsp;MB of unused uploads sit in the repo.</p></div>
+<div class="f low"><span class="tag">Low · L2</span><h3>Poppins loaded twice</h3><p><code>@import</code> in <code>styles.css</code> plus a <code>&lt;link&gt;</code> per page — two Google Fonts round-trips with different weight sets.</p></div>
+<div class="f low"><span class="tag">Low · L3</span><h3>Brand-naming debt</h3><p><code>--lime</code> tokens hold blue values, <code>btn-lime</code>/<code>about-lime</code> classes, and a "measured from Lime's rendered templates" comment ships in <code>typography.css</code>.</p></div>
+
+<h2>Synthesis — the 10-principle read</h2>
+<div class="panel">
+  <p><b>PERCEIVE.</b> Externally, the site presents a polished, well-written Kenyan mobility brand. Internally, the machine-readable layer is nearly empty and the runtime is a design-time editor. The gap between the two is the whole story.</p>
+  <p><b>ANALYZE.</b> One root cause explains most Critical findings: the site was rebranded at the <em>copy</em> layer but the <em>engineering</em> was left as a Lime clone with its authoring tools attached. Images-as-editor (C2), competitor CDN (C3), dev tooling (C1), and old-brand routes (C6) are all facets of "the clone's scaffolding shipped." Fixing the image pipeline in the build compiler resolves C2, C3, and most of Performance and Images simultaneously.</p>
+  <p><b>VALIDATE.</b> The content-quality scores (96–97) are real and independently measured, so this is not a "rewrite everything" situation — it is a "make the machines able to see the good work" situation. Every Critical has a falsifiable check attached above.</p>
+  <p><b>ACT.</b> Sequence by dependency, not by severity label: the image-pipeline change is the keystone that moves four categories at once, so it goes first even though sitemap/schema are individually simpler.</p>
+</div>
+
+<h2>Prioritized remediation roadmap</h2>
+<div class="panel">
+  <ol class="road">
+    <li><b>Keystone — rebuild the image pipeline in the compiler.</b> Compile <code>&lt;image-slot&gt;</code> → static <code>&lt;img&gt;</code> (map <code>placeholder</code>→<code>alt</code>, add width/height/lazy), rehost assets off <code>img.li.me</code>, and strip the Babel/React/tweaks + <code>image-slot.js</code> injection. <span class="sub">Resolves C1, C2, C3; lifts Performance, Images, AI-search.</span></li>
+    <li><b>Indexation baseline.</b> Set the real <code>site</code> domain; add <code>@astrojs/sitemap</code> + <code>robots.txt</code>; emit absolute self-canonicals; convert meta-refresh stubs to 301s; retire duplicate/old-brand routes. <span class="sub">Resolves C5, C6, H1, H3.</span></li>
+    <li><b>Structured data + social.</b> Add <code>Organization</code>, <code>LocalBusiness</code>/<code>MobilityService</code>, <code>BreadcrumbList</code>, <code>WebSite</code>; add OG/Twitter + <code>og:image</code> in <code>PageShell</code>. <span class="sub">Resolves C4, H2.</span></li>
+    <li><b>On-page + a11y polish.</b> Fix titles to 50–60 chars, one <code>&lt;h1&gt;</code> per page, remove <code>&lt;base&gt;</code>, add <code>&lt;main&gt;</code> + skip link, darken brand blue, move type to a rem scale. <span class="sub">Resolves H5, H6, M4, M5, M6.</span></li>
+    <li><b>Content depth + i18n honesty + cleanup.</b> Expand thin pages; make the country/language selector real or reduce it; delete dead sources, stop shipping <code>scraps/</code>, dedupe fonts. <span class="sub">Resolves M1, M2, M3, L1–L3.</span></li>
+    <li><b>Verify.</b> Re-run <code>claude-seo run unlighthouse_run.py https://&lt;domain&gt; --device mobile</code> and <code>parse_html</code> to confirm the score band moves out of Critical.</li>
+  </ol>
+</div>
+
+<div class="foot">
+  <p>Audit run with the <code>claude-seo</code> plugin (v2.2.4) by AgriciDaniel, orchestrated with senior manual review. Scores reflect the state of the <code>dist/</code> build on 28 July 2026. Performance is an evidence-based estimate pending a live Lighthouse run from an unproxied environment.</p>
+</div>
+
+</div>
+</body>
+</html>

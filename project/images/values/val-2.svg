@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" role="img" aria-label="Location pin with people">
+  <g fill="none" stroke="#0191FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100,24 c-16,0 -27,11 -27,26 c0,18 27,44 27,44 c0,0 27,-26 27,-44 c0,-15 -11,-26 -27,-26 z"/>
+    <circle cx="100" cy="50" r="9"/>
+    <circle cx="56" cy="106" r="9"/>
+    <path d="M42,128 c2,-10 8,-14 14,-14 c6,0 12,4 14,14"/>
+    <circle cx="144" cy="106" r="9"/>
+    <path d="M130,128 c2,-10 8,-14 14,-14 c6,0 12,4 14,14"/>
+  </g>
+</svg>

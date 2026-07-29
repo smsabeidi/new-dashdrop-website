@@ -10,19 +10,88 @@ const {
   footerConfig = {}
 } = Astro.props;
 const className = bodyClass || undefined;
+
+// Derive title/description from the injected head so we can build social +
+// canonical tags without threading extra props through the compiler.
+const pageTitle = headHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || 'DashDrop';
+const pageDesc = headHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '';
+
+// Canonical: clean URL (no .html / trailing slash) on the production origin.
+let cleanPath = Astro.url.pathname.replace(/index\.html$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '');
+if (!cleanPath) cleanPath = '/';
+const canonicalURL = new URL(cleanPath, Astro.site).href;
+const ogImage = new URL('/uploads/dashdrop-app-home.png', Astro.site).href;
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'DashDrop',
+    url: Astro.site.href,
+    description: 'On-demand rides and courier delivery in Kenya.',
+    areaServed: { '@type': 'Country', name: 'Kenya' },
+    knowsLanguage: 'en'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'DashDrop',
+    url: Astro.site.href,
+    inLanguage: 'en'
+  }
+];
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <Fragment set:html={headHtml} />
+  <link rel="canonical" href={canonicalURL} />
   <link rel="stylesheet" href="/typography.css" />
   <link rel="stylesheet" href="/app-showcase.css" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DashDrop" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content="The DashDrop app" />
+  <meta property="og:locale" content="en_KE" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDesc} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>
 <body class={className}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <Header variant={headerVariant} />
   <MobileDrawer variant={headerVariant} />
   <slot />
   <Footer {...footerConfig} />
 </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+    color: #0a5aa8;
+    padding: 10px 16px;
+    border-radius: 0 0 8px 0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 0;
+    outline: 3px solid #0a5aa8;
+  }
+</style>

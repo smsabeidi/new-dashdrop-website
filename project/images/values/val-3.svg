@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" role="img" aria-label="Rising growth chart">
+  <g fill="none" stroke="#0191FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36,26 V118 H168"/>
+    <path d="M52,100 L84,72 L106,86 L150,44"/>
+    <path d="M136,42 h16 v16"/>
+  </g>
+</svg>

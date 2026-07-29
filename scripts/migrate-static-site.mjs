@@ -1,5 +1,6 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
+import { renderCountrySelector } from '../src/content/countries.mjs';
 import { legalPages } from '../src/content/legal-pages.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -12,11 +13,11 @@ const pagesRoot = join(root, 'src', 'pages');
 const stylesRoot = join(root, 'src', 'styles');
 const scriptsRoot = join(root, 'src', 'scripts');
 
-const projectSupportFiles = [
-  '.image-slots.state.json',
-  '.thumbnail',
-  'vercel.json'
-];
+// Dev-only editor state (.image-slots.state.json, .thumbnail) and the legacy
+// per-output vercel.json are intentionally NOT shipped. Vercel reads the
+// repo-root vercel.json; the image-slot editor state is compiled into static
+// files at build time (see convertImageSlots).
+const projectSupportFiles = [];
 
 const styleFiles = [
   'app-showcase.css',
@@ -36,16 +37,17 @@ const styleFiles = [
   'why-content.css'
 ];
 
+// image-slot.js (design-time editor) and the tweaks-*.jsx dev panels are no
+// longer shipped. Images are compiled to static <img> at build time.
 const scriptFiles = [
-  'image-slot.js',
   'locations-data.js',
   'locations.js',
-  'script.js',
-  'tweaks-app.jsx',
-  'tweaks-panel.jsx'
+  'script.js'
 ];
 
-const supportDirs = ['scraps'];
+// project/scraps holds design-scratch/QA screenshots referenced by no page and
+// is no longer shipped; project/images holds the site's real webp assets.
+const supportDirs = ['images'];
 
 const uploadFiles = [
   'dashdrop-app-courier.png',
@@ -77,8 +79,98 @@ const appShowcaseMarkup = `
 
 function replaceAppShowcase(source) {
   return source.replace(
-    /<image-slot\b[^>]*\bid="([^"]+)"[^>]*><\/image-slot>/gi,
+    /<image-slot\b[\s\S]*?\bid="([^"]+)"[\s\S]*?><\/image-slot>/gi,
     (match, id) => appShowcaseIds.has(id) ? appShowcaseMarkup : match
+  );
+}
+
+// ---- Static image compilation ----
+// The site historically rendered every image through the <image-slot> custom
+// element hydrated client-side by image-slot.js (a design-time editor). That
+// left images invisible to crawlers/AI and without alt text. We compile each
+// slot to a real <img> at build time: inline src wins; otherwise the editor's
+// saved base64 (from .image-slots.state.json) is written out as a real file;
+// otherwise a labelled placeholder keeps layout + a11y without a broken image.
+const slotImageDir = join(publicRoot, 'uploads', 'slots');
+let slotState = {};
+try {
+  slotState = JSON.parse(readFileSync(join(legacyRoot, '.image-slots.state.json'), 'utf8'));
+} catch {
+  slotState = {};
+}
+const slotFileCache = new Map();
+const mimeExt = { 'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/avif': 'avif', 'image/gif': 'gif' };
+
+function writeSlotImage(id) {
+  if (slotFileCache.has(id)) return slotFileCache.get(id);
+  const uri = slotState[id]?.u;
+  const match = typeof uri === 'string' ? uri.match(/^data:([^;]+);base64,(.*)$/s) : null;
+  if (!match) {
+    slotFileCache.set(id, null);
+    return null;
+  }
+  const ext = mimeExt[match[1]] || 'bin';
+  mkdirSync(slotImageDir, { recursive: true });
+  const fileName = `${id}.${ext}`;
+  writeFileSync(join(slotImageDir, fileName), Buffer.from(match[2], 'base64'));
+  const url = `/uploads/slots/${fileName}`;
+  slotFileCache.set(id, url);
+  return url;
+}
+
+function slotAttr(attrs, name) {
+  return attrs.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1] ?? null;
+}
+
+// Responsive delivery: photos in project/images ship 640w/1024w variants
+// alongside the full-size file. Emit srcset/sizes when the variants exist.
+function responsiveAttrs(src) {
+  const m = src.match(/^\/images\/([a-z0-9-]+)\.webp$/i);
+  if (!m) return '';
+  const name = m[1];
+  if (!existsSync(join(legacyRoot, 'images', `${name}-640.webp`))) return '';
+  const parts = [`/images/${name}-640.webp 640w`];
+  if (existsSync(join(legacyRoot, 'images', `${name}-1024.webp`))) {
+    parts.push(`/images/${name}-1024.webp 1024w`);
+  }
+  const fullWidth = name.startsWith('hero-') ? 2048 : 1600;
+  parts.push(`${src} ${fullWidth}w`);
+  const sizes = name.startsWith('hero-') ? '100vw' : '(min-width: 900px) 50vw, 100vw';
+  return ` srcset="${parts.join(', ')}" sizes="${sizes}"`;
+}
+
+function convertImageSlots(html) {
+  return html.replace(/<image-slot\b([\s\S]*?)>([\s\S]*?)<\/image-slot>/gi, (match, attrs) => {
+    const id = slotAttr(attrs, 'id') || '';
+    if (appShowcaseIds.has(id)) return match; // handled by replaceAppShowcase
+    const cls = slotAttr(attrs, 'class') || '';
+    const alt = (slotAttr(attrs, 'placeholder') || '').replace(/"/g, '&quot;');
+    const width = slotAttr(attrs, 'width');
+    const height = slotAttr(attrs, 'height');
+    const dims = `${width ? ` width="${width}"` : ''}${height ? ` height="${height}"` : ''}`;
+    const src = slotAttr(attrs, 'src') || (slotState[id] ? writeSlotImage(id) : null);
+    if (src) {
+      return `<img class="${cls}" src="${src}"${responsiveAttrs(src)} alt="${alt}" loading="lazy" decoding="async"${dims}>`;
+    }
+    return `<span class="${cls}" role="img" aria-label="${alt}"></span>`;
+  });
+}
+
+// Remove the in-browser design/tweaks tooling (React/Babel from a CDN + the
+// tweaks JSX panels) that must never ship to production.
+function stripDevTooling(html) {
+  return html
+    .replace(/<!--\s*=+\s*TWEAKS\s*=+\s*-->/gi, '')
+    .replace(/\s*<div id="tweaks-root"><\/div>\s*/gi, '\n')
+    .replace(/\s*<script\b[^>]*\bsrc="https:\/\/unpkg\.com\/[^"]*"[^>]*><\/script>\s*/gi, '\n')
+    .replace(/\s*<script\b[^>]*\btype="text\/babel"[^>]*><\/script>\s*/gi, '\n')
+    .replace(/\s*<script\b[^>]*\bsrc="\/?image-slot\.js"[^>]*><\/script>\s*/gi, '\n');
+}
+
+function replaceCountrySelector(source) {
+  return source.replace(
+    /<button class="lang"[\s\S]*?<\/button>/i,
+    renderCountrySelector()
   );
 }
 
@@ -112,22 +204,38 @@ function contentFileName(relativeHtmlPath) {
 }
 
 function extractPageParts(source) {
-  const head = source.match(/<head>([\s\S]*?)<\/head>/i)?.[1]?.trim();
+  const rawHead = source.match(/<head>([\s\S]*?)<\/head>/i)?.[1]?.trim();
   const bodyOpen = source.match(/<body([^>]*)>/i);
   const bodyClass = bodyOpen?.[1].match(/\bclass="([^"]*)"/)?.[1] ?? '';
   const bodyStart = bodyOpen ? bodyOpen.index + bodyOpen[0].length : -1;
   const bodyEnd = source.lastIndexOf('</body>');
 
-  if (!head || !bodyOpen || bodyStart < 0 || bodyEnd < 0) {
+  if (!rawHead || !bodyOpen || bodyStart < 0 || bodyEnd < 0) {
     throw new Error('Unable to split HTML document into head/body parts.');
   }
 
-  const body = replaceAppShowcase(source
+  // Head: drop the <base> tag (it breaks in-page anchors on nested routes) and
+  // the image-slot.js editor script, then make relative asset refs root-absolute
+  // so nested routes (why/*) resolve them without a <base>.
+  const head = rawHead
+    .replace(/\s*<base\b[^>]*>\s*/gi, '')
+    .replace(/\s*<script\b[^>]*\bsrc="\/?image-slot\.js"[^>]*><\/script>\s*/gi, '')
+    .replace(/\b(href|src)="([^/"][^":]*\.(?:css|js))"/gi, '$1="/$2"')
+    .trim();
+
+  let body = stripDevTooling(convertImageSlots(replaceAppShowcase(source
     .slice(bodyStart, bodyEnd)
     .replace(/\s*<header class="site-header">[\s\S]*?<\/header>\s*/i, '\n')
     .replace(/\s*<footer class="footer"[\s\S]*?<\/footer>\s*/i, '\n')
     .replace(/\s*<div class="drawer-backdrop"><\/div>\s*<aside class="drawer"[\s\S]*?<\/aside>\s*/gi, '\n')
-    .trim());
+    .trim())));
+
+  // Guarantee exactly one <main> landmark carrying the skip-link target id.
+  if (/<main\b/i.test(body)) {
+    body = body.replace(/<main\b(?![^>]*\bid=)/i, '<main id="main-content"');
+  } else {
+    body = `<main id="main-content">\n${body}\n</main>`;
+  }
 
   return { head, body, bodyClass };
 }
@@ -279,9 +387,14 @@ for (const file of uploadFiles) {
   copyFileSync(source, target);
 }
 
+// Old-brand duplicate routes ('Lime Home.html' ≡ index.html, 'Why Lime.html' ≡
+// WhyDashDrop.html) are not generated: they were orphan, indexable duplicates
+// that leaked the pre-rebrand identity. Source files are kept for reference.
+const retiredRoutes = new Set(['Lime Home.html', 'Why Lime.html']);
 const htmlFiles = walk(legacyRoot)
   .filter((file) => extname(file) === '.html')
   .filter((file) => !relative(legacyRoot, file).startsWith('scraps/'))
+  .filter((file) => !retiredRoutes.has(relative(legacyRoot, file)))
   .sort();
 
 for (const file of htmlFiles) {
@@ -293,7 +406,7 @@ for (const file of htmlFiles) {
   } else if (rel.includes('/')) {
     const publicTarget = join(publicRoot, rel);
     ensureParent(publicTarget);
-    copyFileSync(file, publicTarget);
+    writeFileSync(publicTarget, replaceCountrySelector(readFileSync(file, 'utf8')));
   } else {
     writeAstroPage(rel);
   }

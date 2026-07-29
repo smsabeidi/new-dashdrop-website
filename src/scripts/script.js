@@ -4,6 +4,97 @@
 (function () {
   'use strict';
 
+  /* ---------- Country selector ---------- */
+  const countrySelector = document.querySelector('[data-country-selector]');
+  if (countrySelector) {
+    const countryTrigger = countrySelector.querySelector('[data-country-trigger]');
+    const countryMenu = countrySelector.querySelector('[data-country-menu]');
+    const countryOptions = Array.from(countryMenu.querySelectorAll('[data-country-name]'));
+    const storageKey = 'dashdrop-country';
+
+    function currentOption() {
+      return countryOptions.find(option => option.getAttribute('aria-checked') === 'true') || countryOptions[0];
+    }
+
+    function setCountry(option, persist) {
+      const code = option.dataset.countryCode;
+      const name = option.dataset.countryName;
+      const flag = option.dataset.countryFlag;
+
+      countrySelector.querySelector('[data-country-flag]').textContent = flag;
+      countrySelector.querySelector('[data-country-code]').textContent = code;
+      countryTrigger.setAttribute('aria-label', `Country: ${name}. Select country`);
+      countryOptions.forEach(candidate => candidate.setAttribute('aria-checked', String(candidate === option)));
+      document.documentElement.dataset.country = code.toLowerCase();
+
+      if (persist) {
+        try { window.localStorage.setItem(storageKey, code); } catch (_) {}
+        window.dispatchEvent(new CustomEvent('dashdrop:countrychange', {
+          detail: { code, name, flag }
+        }));
+      }
+    }
+
+    function setCountryMenu(open, focusTarget) {
+      countryMenu.hidden = !open;
+      countryTrigger.setAttribute('aria-expanded', String(open));
+      if (open && focusTarget) focusTarget.focus();
+    }
+
+    let savedCode = '';
+    try { savedCode = window.localStorage.getItem(storageKey) || ''; } catch (_) {}
+    const savedOption = countryOptions.find(option => option.dataset.countryCode === savedCode);
+    if (savedOption) setCountry(savedOption, false);
+
+    countryTrigger.addEventListener('click', () => {
+      const open = countryMenu.hidden;
+      setCountryMenu(open, open ? currentOption() : null);
+    });
+
+    countryTrigger.addEventListener('keydown', event => {
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      const target = event.key === 'ArrowUp' ? countryOptions.at(-1) : currentOption();
+      setCountryMenu(true, target);
+    });
+
+    countryOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        setCountry(option, true);
+        setCountryMenu(false);
+        countryTrigger.focus();
+      });
+    });
+
+    countryMenu.addEventListener('keydown', event => {
+      const activeIndex = countryOptions.indexOf(document.activeElement);
+      let nextIndex = activeIndex;
+
+      if (event.key === 'ArrowDown') nextIndex = (activeIndex + 1) % countryOptions.length;
+      else if (event.key === 'ArrowUp') nextIndex = (activeIndex - 1 + countryOptions.length) % countryOptions.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = countryOptions.length - 1;
+      else if (event.key === 'Escape') {
+        event.preventDefault();
+        setCountryMenu(false);
+        countryTrigger.focus();
+        return;
+      } else if (event.key === 'Tab') {
+        setCountryMenu(false);
+        return;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      countryOptions[nextIndex].focus();
+    });
+
+    document.addEventListener('click', event => {
+      if (!countrySelector.contains(event.target)) setCountryMenu(false);
+    });
+  }
+
   /* ---------- Sticky header ---------- */
   const header = document.querySelector('.site-header');
   const hero = document.querySelector('.hero');

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" role="img" aria-label="Car with a heart trail">
+  <g fill="none" stroke="#0191FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22,96 h18 l13,-18 h36 l13,18 h20"/>
+    <path d="M22,96 v8 h14 M58,104 h50 M136,104 h-14 M122,96 v8"/>
+    <circle cx="50" cy="104" r="9"/>
+    <circle cx="114" cy="104" r="9"/>
+    <path d="M150,64 c0,-6 4,-9 8,-9 c3,0 5,2 6,4 c1,-2 3,-4 6,-4 c4,0 8,3 8,9 c0,8 -14,17 -14,17 c0,0 -14,-9 -14,-17 z"/>
+    <path d="M148,40 c0,-4 3,-6 5,-6 c2,0 3,1 4,2 c1,-1 2,-2 4,-2 c2,0 5,2 5,6 c0,5 -9,11 -9,11 c0,0 -9,-6 -9,-11 z" stroke-width="5"/>
+  </g>
+</svg>
